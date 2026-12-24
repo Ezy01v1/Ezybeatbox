@@ -56,6 +56,12 @@ export const reggaetonFinish: Finish = (data, ctx) => {
 
 /** Boom bap: the whole kit through an old sampler. */
 export const boomBapFinish: Finish = (data, ctx) => {
+  if (ctx.role === 'voice') {
+    // Recorded voices keep their air: a brighter sampler and a small room.
+    dusty(data, ctx.sampleRate, 9500)
+    addReverb(data, ctx.sampleRate, { size: 0.9, wet: 0.18, damp: 0.45 })
+    return
+  }
   dusty(data, ctx.sampleRate, ctx.role === 'hihat' ? 7000 : 4200)
 }
 

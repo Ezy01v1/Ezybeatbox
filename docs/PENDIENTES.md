@@ -29,8 +29,9 @@ Para retomar en la otra PC, sigue los pasos del final del archivo.
    - Ya hay **11 sonidos por sección**. Queda 1 lugar libre por sección. Agregar ids nuevos al final preserva las mezclas guardadas.
    - El borrador anterior de remate y redoble, con los audios que se llegaron a generar, queda en la rama `codex/respaldo-remates-2026-11-08`.
 2. [ ] **Recoger la opinión de Daniel sobre «Sorpréndeme», «Drop» y BPM en vivo.** Las tres funciones ya están implementadas y tienen pruebas. Queda decidir si el rango de ±15 % alcanza y si conviene conservar el tono al cambiar de tempo. En el instante anterior al cambio puede oírse el nuevo tono por la anticipación de `playbackRate`.
-3. [ ] **Incorporar golpes CC0 o grabados por Daniel** para las voces, los FX y algunos golpes de batería.
-4. [ ] **Implementar la Loop Station** después de publicar la app para probar el micrófono en el celular. Los contratos están en `src/extensions/loopStation.ts` y `src/extensions/userSounds.ts`. El diseño está en `docs/EXTENSIONS.md`.
+3. [ ] **Voces grabadas CC0 (piloto en Boom Bap).** Las 11 voces ya usan grabaciones reales. Falta que Daniel las escuche. Si le gustan, llevar el mismo método a los otros cinco géneros. Origen y licencias en `assets/samples/CREDITS.md`.
+4. [ ] **Incorporar golpes CC0 o grabados por Daniel** para las voces, los FX y algunos golpes de batería.
+5. [ ] **Implementar la Loop Station** después de publicar la app para probar el micrófono en el celular. Los contratos están en `src/extensions/loopStation.ts` y `src/extensions/userSounds.ts`. El diseño está en `docs/EXTENSIONS.md`.
 
 Foco de Daniel (2026-11-06): **diseño, animaciones, funcionalidades, variedad de ritmo y de géneros**.
 
@@ -123,6 +124,8 @@ Orden sugerido en `docs/EXTENSIONS.md`:
 ---
 
 ## Hecho recientemente
+
+- **2026-12-23.** Piloto de voces grabadas en Boom Bap: frase soul, coro, respuesta, piano con vibráfono y hook, todo CC0 y en Re menor. Sustituyen a la voz sintética, con los mismos ids, así que las mezclas guardadas siguen funcionando pero suenan distinto.
 
 - **2026-12-23.** `npm audit fix`: de 16 alertas a 4 moderadas, sin críticas ni altas (Vite 8.4.5). Solo cambió `package-lock.json`. Pasaron el lint y el build. En la suite completa pasaron 706 de 707 pruebas; `voice-11` falló por tiempo y pasó al repetir su grupo sin carga.
 

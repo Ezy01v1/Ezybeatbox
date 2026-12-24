@@ -3,10 +3,12 @@
  * signature timbres (and, through finish.ts, its own mix color). Ids stay the same, so saved
  * mixes, share links and bases keep working; only the sound and the label change.
  */
-import { clap, hat, kick, reverseCymbal, riser, scratch, subDrop } from './instruments'
+import { sampled } from './samples'
+import { type Voice, clap, hat, kick, reverseCymbal, riser, scratch, subDrop } from './instruments'
 import {
   type CharacterRecipe,
   type Hit,
+  type RenderContext,
   line,
   overrideSounds,
   play,
@@ -354,6 +356,57 @@ export function reggaetonPalette(recipes: CharacterRecipe[]): CharacterRecipe[] 
 }
 
 /* ---------------------------------------------------------- Boom Bap (D minor, 90) */
+/** Recorded instruments (assets/samples/boom-bap), as [sample name, its MIDI note]. */
+const PIANO = [
+  ['piano-ds3', 51],
+  ['piano-f3', 53],
+  ['piano-a3', 57],
+  ['piano-cs4', 61],
+  ['piano-ds4', 63],
+] as const
+const VIBES = [
+  ['vibes-g4', 67],
+  ['vibes-b4', 71],
+  ['vibes-d5', 74],
+] as const
+
+/** Plays a note from the closest recorded one, so it is never repitched more than needed. */
+const multisampled =
+  (notes: readonly (readonly [string, number])[]) =>
+  (midi: number, duration: number): Voice => {
+    const [name, root] = notes.reduce((best, note) =>
+      Math.abs(note[1] - midi) < Math.abs(best[1] - midi) ? note : best,
+    )
+    return sampled(`boom-bap/${name}`, {
+      transpose: midi - root,
+      maxDuration: duration,
+      release: 0.12,
+    })
+  }
+
+/** Plays recorded notes by name: [step, name, velocity]. */
+const cuts = (
+  c: RenderContext,
+  prefix: string,
+  hits: readonly (readonly [step: number, name: string, velocity?: number])[],
+) => {
+  for (const [step, name, velocity = 1] of hits) {
+    play(c, sampled(`boom-bap/${prefix}-${name}`), [[step, velocity]])
+  }
+}
+
+/** A choir chord: the same sung "ooh" on each note, held for `length` steps. */
+const choir = (c: RenderContext, step: number, length: number, notes: readonly string[]) => {
+  for (const note of notes) {
+    const voice = sampled(`boom-bap/ooh-${note}`, {
+      maxDuration: length * c.step,
+      attack: 0.07,
+      release: 0.15,
+    })
+    play(c, voice, [step], 0.5)
+  }
+}
+
 export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
   return overrideSounds(recipes, {
     'kick-1': {
@@ -374,54 +427,92 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
         play(c, breakSnare({ ring: 0.05 }), twoBars([4, 12, [7, 0.25], [10, 0.2], [15, 0.3]])),
     },
     'voice-1': {
-      label: 'Yeah',
+      label: 'Frase soul',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['i', 'e', 'a'], breath: 0.2 }), [
-          [14, 62, 2],
-          [30, 65, 2],
+        cuts(c, 'soul', [
+          [0, '1'],
+          [2, '2'],
+          [4, '3'],
+          [10, '4'],
+          [12, '5'],
+          [22, '6'],
+          [24, '7'],
         ]),
     },
     'voice-2': {
       label: 'Coro soul',
       render: (c) => {
-        for (const note of [62, 65, 69]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['o', 'u'], vibrato: 0.018 }), [
-            [0, note, 7],
-            [8, note - 2, 7],
-            [16, note - 4, 7],
-            [24, note - 2, 7],
-          ])
-        }
+        choir(c, 0, 15, ['d4', 'f4', 'a4', 'c5'])
+        choir(c, 16, 9, ['bb3', 'd4', 'f4', 'a4'])
+        choir(c, 26, 5, ['c4', 'e4', 'g4'])
       },
     },
     'voice-3': {
       label: 'Respuesta',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['e', 'o'], breath: 0.15 }), [
-          [6, 69, 1],
-          [7, 67, 2],
-          [22, 65, 1],
-          [23, 62, 3],
+        cuts(c, 'chop', [
+          [6, 'd4'],
+          [8, 'f4'],
+          [10, 'g4'],
+          [22, 'a4'],
+          [24, 'g4', 0.85],
+          [27, 'f4'],
+          [28, 'd4-long'],
         ]),
     },
     'voice-4': {
-      label: 'Grave',
-      render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['u', 'o'] }), [
-          [0, 50, 14],
-          [16, 46, 14],
-        ]),
+      label: 'Piano soul',
+      render: (c) => {
+        const chord = (notes: readonly number[], hits: readonly (readonly [number, number])[]) => {
+          for (const [step, length] of hits) {
+            line(
+              c,
+              multisampled(PIANO),
+              notes.map((midi) => [step, midi, length] as const),
+            )
+          }
+        }
+        chord(
+          [50, 53, 57, 60, 64],
+          [
+            [0, 6],
+            [7, 2],
+            [10, 5],
+          ],
+        ) // Dm9
+        chord(
+          [50, 53, 57, 58],
+          [
+            [16, 6],
+            [23, 2],
+          ],
+        ) // Bbmaj7, the root is left to the bass
+        chord([52, 55, 60], [[26, 5]]) // C
+        line(c, multisampled(VIBES), [
+          [12, 69, 2],
+          [14, 72, 5],
+          [28, 67, 2],
+          [30, 65, 4],
+        ])
+      },
     },
     'voice-5': {
       label: 'Hook',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['a', 'e', 'i'], vibrato: 0.02 }), [
-          [0, 74, 3],
-          [3, 72, 3],
-          [6, 69, 6],
-          [16, 74, 3],
-          [19, 77, 3],
-          [22, 74, 6],
+        cuts(c, 'chop', [
+          [0, 'a4'],
+          [2, 'g4'],
+          [5, 'f4'],
+          [7, 'd4-long'],
+          [11, 'c4', 0.85],
+          [13, 'd4'],
+          [16, 'a4'],
+          [18, 'a4', 0.8],
+          [20, 'g4'],
+          [23, 'e4', 0.85],
+          [24, 'f4'],
+          [26, 'd4'],
+          [28, 'a3'],
         ]),
     },
     'fx-1': {

@@ -6,7 +6,8 @@ import { parseManifest } from '../../src/core/packs/loader'
 import { dbToGain, peakOf, rmsOf } from './dsp'
 import { PLACEHOLDER_PACKS } from './packs'
 import { PEAK_CEILING_DB, PLACEHOLDER_SAMPLE_RATE, renderPlaceholder } from './render'
-import { encodeWav } from './wav'
+import { sampled } from './samples'
+import { decodeWav, encodeWav } from './wav'
 
 const packsDir = resolve(__dirname, '../../public/packs')
 
@@ -100,5 +101,32 @@ describe('encodeWav', () => {
     expect(view.getUint32(24, true)).toBe(44_100)
     expect(view.getInt16(46, true)).toBe(0x7fff)
     expect(view.getInt16(48, true)).toBe(-0x7fff)
+  })
+})
+
+describe('decodeWav', () => {
+  it('reads back what encodeWav writes', () => {
+    const { samples, sampleRate } = decodeWav(encodeWav(new Float32Array([0, 0.5, -1]), 22_050))
+    expect(sampleRate).toBe(22_050)
+    expect(samples).toHaveLength(3)
+    expect(samples[1]).toBeCloseTo(0.5, 3)
+    expect(samples[2]).toBe(-1)
+  })
+
+  it('rejects anything else', () => {
+    expect(() => decodeWav(new Uint8Array(10))).toThrow('mono 16-bit PCM WAV')
+  })
+})
+
+describe('sampled', () => {
+  it('lasts half as long one octave up', () => {
+    const original = sampled('boom-bap/chop-a4')
+    expect(sampled('boom-bap/chop-a4', { transpose: 12 }).duration).toBeCloseTo(
+      original.duration / 2,
+    )
+  })
+
+  it('stops at maxDuration', () => {
+    expect(sampled('boom-bap/ooh-f4', { maxDuration: 0.5 }).duration).toBe(0.5)
   })
 })

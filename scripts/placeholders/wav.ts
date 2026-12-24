@@ -30,3 +30,22 @@ export function encodeWav(samples: Float32Array, sampleRate: number): Uint8Array
 
   return new Uint8Array(buffer)
 }
+
+/** Decodes the files written by `encodeWav` (mono, 16-bit PCM, 44-byte header). */
+export function decodeWav(bytes: Uint8Array): { samples: Float32Array; sampleRate: number } {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  const isPcm16Mono =
+    bytes.byteLength >= 44 &&
+    view.getUint32(0) === 0x52494646 && // "RIFF"
+    view.getUint32(36) === 0x64617461 && // "data", right after a plain fmt chunk
+    view.getUint16(20, true) === 1 &&
+    view.getUint16(22, true) === 1 &&
+    view.getUint16(34, true) === 16
+  if (!isPcm16Mono) throw new Error('decodeWav: expected a mono 16-bit PCM WAV')
+  const count = Math.floor(Math.min(view.getUint32(40, true), bytes.byteLength - 44) / 2)
+  const samples = Float32Array.from(
+    { length: count },
+    (_, i) => view.getInt16(44 + i * 2, true) / 0x7fff,
+  )
+  return { samples, sampleRate: view.getUint32(24, true) }
+}

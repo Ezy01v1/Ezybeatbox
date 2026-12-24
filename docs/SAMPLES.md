@@ -88,6 +88,10 @@ ffmpeg -i kick-1.wav -c:a aac -b:a 128k kick-1.m4a
 
 Los encoders MP3 agregan silencio al inicio del archivo (~25 ms) y la mayoría de los navegadores no lo recortan al decodificar. Eso adelanta o atrasa el loop y se escucha. El AAC dentro de `.m4a` guarda ese retraso en una _edit list_ que los navegadores sí respetan. Verificado en Chrome: el `.ogg` y el `.m4a` decodifican a exactamente 235 200 muestras. Safari queda pendiente de verificar en un dispositivo (ver [`QA.md`](QA.md)).
 
+## Grabaciones CC0
+
+Las voces de `boom-bap-01` usan grabaciones reales de dominio público. Las notas ya cortadas y afinadas están en `assets/samples/`, con su origen y licencia en [`CREDITS.md`](../assets/samples/CREDITS.md). El generador las toca como un instrumento más (`sampled` en `scripts/placeholders/samples.ts`), así que las variaciones y la duración exacta funcionan igual.
+
 ## Placeholders
 
 `npm run generate:placeholders` sintetiza los 30 loops del pack `boom-bap-01` (necesita `ffmpeg` en el `PATH`; con `--wav` escribe `.wav` sin convertir).

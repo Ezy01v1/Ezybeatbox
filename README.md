@@ -62,4 +62,4 @@ Vite · React 19 · TypeScript (strict) · Tailwind CSS v4 · Tone.js · Zustand
 
 ## Contenidos
 
-Todo el audio y arte del repo es original (generado por código o creado por el autor). No se aceptan samples ni imágenes con derechos de terceros.
+El audio y el arte del repo son originales (generados por código o creados por el autor), salvo las grabaciones CC0 listadas en [`assets/samples/CREDITS.md`](assets/samples/CREDITS.md). No se aceptan samples ni imágenes con derechos de terceros.

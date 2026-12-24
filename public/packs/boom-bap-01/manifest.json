@@ -370,7 +370,7 @@
       "sounds": [
         {
           "id": "voice-1",
-          "label": "Yeah",
+          "label": "Frase soul",
           "file": "voice/voice-1.ogg",
           "fallback": "voice/voice-1.m4a"
         },
@@ -388,7 +388,7 @@
         },
         {
           "id": "voice-4",
-          "label": "Grave",
+          "label": "Piano soul",
           "file": "voice/voice-4.ogg",
           "fallback": "voice/voice-4.m4a"
         },
@@ -400,7 +400,7 @@
         },
         {
           "id": "voice-6",
-          "label": "Yeah swing",
+          "label": "Frase soul swing",
           "file": "voice/voice-6.ogg",
           "fallback": "voice/voice-6.m4a"
         },
@@ -412,7 +412,7 @@
         },
         {
           "id": "voice-8",
-          "label": "Yeah + remate",
+          "label": "Frase soul + remate",
           "file": "voice/voice-8.ogg",
           "fallback": "voice/voice-8.m4a"
         },
@@ -424,7 +424,7 @@
         },
         {
           "id": "voice-10",
-          "label": "Yeah con corte",
+          "label": "Frase soul con corte",
           "file": "voice/voice-10.ogg",
           "fallback": "voice/voice-10.m4a"
         },
