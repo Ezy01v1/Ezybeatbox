@@ -1,6 +1,6 @@
 import { CHARACTER_ROLES, type PackManifest } from './schema'
 
-/** Builds a valid 6-character manifest for tests; override any field as needed. */
+/** Builds a valid 7-character manifest for tests; override any field as needed. */
 export function makeTestManifest(overrides: Partial<PackManifest> = {}): PackManifest {
   return {
     id: 'test-pack',

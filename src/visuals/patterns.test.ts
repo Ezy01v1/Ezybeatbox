@@ -17,6 +17,7 @@ const theme: PackTheme = {
     bass: '#aa0004',
     voice: '#aa0005',
     fx: '#aa0006',
+    melody: '#aa0007',
   },
 }
 

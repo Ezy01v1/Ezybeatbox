@@ -1,5 +1,5 @@
 import type { CharacterRole } from '@/core/packs/schema'
-import { INK, SKINS, type RolePalette } from './art'
+import { INK, PIANO_SCARF, SKINS, type RolePalette, melodyHair } from './art'
 
 type CastRole = Exclude<CharacterRole, 'kick'>
 
@@ -21,6 +21,7 @@ const brows: Record<CastRole, string> = {
   bass: 'm42 35 12-2m12 0 12 2',
   voice: 'M42 35q5-5 12-1m12 0q7-4 12 1',
   fx: 'm42 34 12 1m12 0 12-1',
+  melody: 'M42 35q6-4 12-2m12 0q6-2 12 2',
 }
 
 export function boomBapBrows(role: CastRole): string {
@@ -33,6 +34,7 @@ export const boomBapPatchTransform: Record<CastRole, string> = {
   bass: 'translate(79 103) rotate(7) scale(.67)',
   voice: 'translate(74 98) rotate(7) scale(.67)',
   fx: 'translate(75 103) rotate(5) scale(.62)',
+  melody: 'translate(74 103) rotate(6) scale(.64)',
 }
 
 function hairstyle(role: CastRole, c: RolePalette, hair: string): string {
@@ -71,6 +73,8 @@ function hairstyle(role: CastRole, c: RolePalette, hair: string): string {
         <path d="M30 38q0-11 11-18l18-9q-5 8-12 13l-4 12-8 10 1-9Z" fill="${c.accent}" stroke-width="1.25"/>
         <path d="M33 34q4-10 15-16m17-4 9-5 8 8" fill="none" stroke="${c.soft}" stroke-width="1.3"/>
         <path d="m84 39 5 2m-5 2 5 2m-5 2 4 2" fill="none" stroke="${metal}" stroke-width="1.35"/>`
+    case 'melody':
+      return melodyHair(c, hair)
   }
 }
 
@@ -153,10 +157,20 @@ function outfit(role: CastRole, c: RolePalette): string {
         <path d="M43 109q17-4 34 0v5H43Z" fill="${charcoal}"/>
         <path d="M48 113v14m24-14v14" stroke="${charcoal}" stroke-width="3.8"/>
         <path d="M46 120h4m20 0h4" stroke="${metal}" stroke-width="1.7"/>`
+    case 'melody':
+      return `
+        <path d="M40 77q-15 1-21 15l-8 27 5 12 15 0 9-25m40-29q15 1 21 15l8 27-5 12-15 0-9-25" fill="${c.accent}"/>
+        <path d="m20 94 8 13-9-4 5 10-8 5 15-1 5-9m64-14-8 13 9-4-5 10 8 5-15-1-5-9" fill="${c.dark}" stroke="none"/>
+        <path d="m13 120 15 3-2 8-13-1m94-10-15 3 2 8 13-1" fill="${charcoal}" stroke-width="1.5"/>
+        <path d="M39 78 51 73h18l12 5 7 56q-28 10-56 0Z" fill="${c.accent}"/>
+        <path d="M66 112h15l1 14q-8 3-16 2Z" fill="${c.dark}" stroke-width="1.5"/>
+        <path d="M33 128q27 9 54 0l1 7q-28 10-56 0Z" fill="${charcoal}"/>
+        <path d="M62 88v43" fill="none" stroke="${metal}" stroke-width="1.6"/>
+        ${PIANO_SCARF}`
   }
 }
 
-const wrist: Record<CastRole, number> = { snare: 4, hihat: 4, bass: 0, voice: 1, fx: 1 }
+const wrist: Record<CastRole, number> = { snare: 4, hihat: 4, bass: 0, voice: 1, fx: 1, melody: 1 }
 
 export function boomBapBody(role: CastRole, c: RolePalette): string {
   const { skin, shadow } = SKINS[role]

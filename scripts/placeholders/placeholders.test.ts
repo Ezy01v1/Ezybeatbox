@@ -7,6 +7,7 @@ import { dbToGain, peakOf, rmsOf } from './dsp'
 import { PLACEHOLDER_PACKS } from './packs'
 import { PEAK_CEILING_DB, PLACEHOLDER_SAMPLE_RATE, renderPlaceholder } from './render'
 import { sampled } from './samples'
+import { CHARACTER_ROLES } from '../../src/core/packs/schema'
 import { decodeWav, encodeWav } from './wav'
 
 const packsDir = resolve(__dirname, '../../public/packs')
@@ -21,8 +22,8 @@ describe.each(PLACEHOLDER_PACKS.map((pack) => [pack.meta.id, pack] as const))(
       renderPlaceholder(recipe, meta, finish && { role: roleOf(recipe.id), apply: finish })
     const expectedLength = loopSampleCount(meta, meta.loopBars, PLACEHOLDER_SAMPLE_RATE)
 
-    it('define the 6 roles in order with 11 sounds each (5 + swing, half-time, two fills, stop and double time)', () => {
-      expect(recipes.map((c) => c.role)).toEqual(['kick', 'snare', 'hihat', 'bass', 'voice', 'fx'])
+    it('define the 7 roles in order with 11 sounds each (5 + swing, half-time, two fills, stop and double time)', () => {
+      expect(recipes.map((c) => c.role)).toEqual([...CHARACTER_ROLES])
       for (const character of recipes) expect(character.sounds).toHaveLength(11)
     })
 
@@ -80,7 +81,7 @@ describe.each(PLACEHOLDER_PACKS.map((pack) => [pack.meta.id, pack] as const))(
 describe('character names', () => {
   it('gives every character a name, never repeated across packs', () => {
     const names = PLACEHOLDER_PACKS.flatMap((pack) => pack.names)
-    expect(names).toHaveLength(PLACEHOLDER_PACKS.length * 6)
+    expect(names).toHaveLength(PLACEHOLDER_PACKS.length * CHARACTER_ROLES.length)
     expect(new Set(names).size).toBe(names.length)
   })
 })

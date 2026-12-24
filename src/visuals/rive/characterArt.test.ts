@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { characterArt, svgStyle } from './characterArt'
 
 describe('character art', () => {
-  it.each(['kick', 'snare', 'hihat', 'bass', 'voice', 'fx'] as const)(
+  it.each(['kick', 'snare', 'hihat', 'bass', 'voice', 'fx', 'melody'] as const)(
     'draws every pack as SVG, without Rive files (%s)',
     (role) => {
       expect(characterArt('trap-01', role)).toBeUndefined()

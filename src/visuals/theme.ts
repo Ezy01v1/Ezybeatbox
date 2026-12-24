@@ -25,6 +25,7 @@ export const DEFAULT_THEME: PackTheme = {
     bass: '#7c3aed',
     voice: '#16a34a',
     fx: '#0e7490',
+    melody: '#4d7c0f',
   },
 }
 

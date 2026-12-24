@@ -37,7 +37,7 @@ record({ bars, countInBars, latencyCompensationSeconds })
   2. `AudioEngine` implementa `UserSoundHost.addUserSound()`: crea un `Tone.Player` con el mismo `loopEnd` calculado por BPM y lo conecta al canal del personaje.
   3. Desde ahí, `setSound(characterId, 'user-…')`, la cuantización, mute/solo, los visuales y `Mix` funcionan **sin cambios**.
   4. Se guarda en IndexedDB mediante `UserSoundStore` (localStorage no sirve para audio).
-- **"Slot libre":** por ahora un sonido de usuario va en uno de los 6 personajes, como cualquier otro. Un 7.º personaje "Tú" sería otra decisión de producto, porque `CHARACTER_COUNT = 6` está fijado en el esquema.
+- **"Slot libre":** por ahora un sonido de usuario va en uno de los 7 personajes, como cualquier otro. Un personaje "Tú" aparte sería otra decisión de producto, porque `CHARACTER_COUNT = 7` está fijado en el esquema.
 - **Compartir:** el audio no cabe en un link. Hoy, si un mix con sonidos de usuario llega a otro dispositivo, `fitMixToPack` los omite y avisa ("1 sonido ya no existe…"), y la prueba lo comprueba. Con backend, los sonidos se suben a almacenamiento de objetos y el link pasa a llevar el id del servidor.
 
 ## 2. Reconocimiento de beatbox

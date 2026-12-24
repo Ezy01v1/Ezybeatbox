@@ -55,10 +55,30 @@ export const SKINS: Record<CharacterRole, { skin: string; shadow: string; hair: 
   bass: { skin: '#87583e', shadow: '#66402f', hair: '#24232b' },
   voice: { skin: '#bc8055', shadow: '#985d3e', hair: '#382a2b' },
   fx: { skin: '#edb78c', shadow: '#ca926e', hair: '#262b36' },
+  melody: { skin: '#9a6242', shadow: '#774731', hair: '#2b2430' },
 }
 
 /** Base stroke style shared by head and body (thick ink outline, rounded). */
 const OUTLINE = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`
+
+/** Melody's signature: a scarf that is a piano keyboard. Shared by both streetwear casts. */
+export const PIANO_SCARF = `
+  <path d="M43 75q17 13 34 0l2 9q-19 14-38 0Z" fill="${LIGHT}"/>
+  <path d="m47 85 13 5-1 40H46Z" fill="${LIGHT}"/>
+  <path d="M46.5 96h12.500M46.3 104h12.800M46.2 112h12.800M46 121h13" fill="none" stroke-width="1.2"/>
+  <path d="M46.5 94h7v4h-7Zm-.2 8h7v4h-7Zm-.1 8h7v4h-7Zm-.2 9h7v4h-7Z" fill="${INK}" stroke="none"/>
+  <path d="m49 80 1 6m5-3v6m6-6v6m6-7v6m5-9 1 6" fill="none" stroke-width="2.6"/>`
+
+/** Melody's shoulder-length locs under a tilted beret. */
+export function melodyHair(c: RolePalette, hair: string): string {
+  return `
+    <path d="M37 27q-9 9-8 23l-1 17q4 4 8 1l1-15 1-14 8-8q14-5 28 0l8 8 1 14 1 15q4 3 8-1l-1-17q1-14-8-23-23-14-46 0Z" fill="${hair}"/>
+    <path d="M33 40v24m54-24v24M43 27l-4 9m14-11-2 7m16-7 2 7m8-5 4 9" fill="none" stroke="#5a4a63" stroke-width="1.4"/>
+    <path d="M31 27Q26 9 50 3q30-5 41 11 3 8-6 11-24-9-54 2Z" fill="${c.accent}"/>
+    <path d="M31 27q29-13 54-2l-1 5q-25-9-52 2Z" fill="${c.dark}"/>
+    <path d="m60 3 2-6" fill="none" stroke-width="3"/>
+    <path d="M42 14q10-6 21-5" fill="none" stroke="${c.soft}" stroke-width="1.6"/>`
+}
 
 function outfit(role: CharacterRole, c: RolePalette): string {
   switch (role) {
@@ -134,6 +154,13 @@ function outfit(role: CharacterRole, c: RolePalette): string {
         <rect x="71" y="75" width="10" height="16" rx="4" fill="${DARK}"/>
         <path d="M43 79v8m34-8v8" stroke="${c.accent}" stroke-width="2"/>
         <path d="M34 132h52v6H34Z" fill="${DARK}"/>`
+    case 'melody':
+      return `
+        <path d="m37 79-13 8-7 36 11 5 11-27m44-22 13 8 7 36-11 5-11-27" fill="${c.accent}"/>
+        <path d="m17 116 13 4-3 9-12-5m88-8-13 4 3 9 12-5" fill="${c.dark}"/>
+        <path d="M37 78 49 74h22l12 4 4 60H33Z" fill="${c.accent}"/>
+        <path d="M34 131h52v7H34Z" fill="${c.dark}"/>
+        ${PIANO_SCARF}`
   }
 }
 
@@ -205,6 +232,8 @@ function hairAndHat(role: CharacterRole, c: RolePalette, hair: string): string {
         <path d="m33 47-6-14-7-3 10-11-7-9 20 2L56 1l10 9L80 6l9 13-6 18-9-10-8-9-10 16-9-2Z" fill="${hair}"/>
         <path d="m34 38 7-19 16-8-7 14-8 1-9 21Z" fill="${c.accent}" stroke-width="1.2"/>
         <path d="m81 34 6 1m-5 3 5 1" fill="none" stroke="#c8c2d5" stroke-width="1.3"/>`
+    case 'melody':
+      return melodyHair(c, hair)
   }
 }
 
@@ -267,6 +296,7 @@ export const BLINK: Record<CharacterRole, { period: number; at: number }> = {
   bass: { period: 336, at: 210 },
   voice: { period: 276, at: 15 },
   fx: { period: 312, at: 120 },
+  melody: { period: 264, at: 180 },
 }
 /** Vertical center of the eyes in artwork space: the squash keeps it fixed. */
 export const EYES_CENTER_Y = 41

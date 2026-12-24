@@ -3,12 +3,11 @@
  * signature timbres (and, through finish.ts, its own mix color). Ids stay the same, so saved
  * mixes, share links and bases keep working; only the sound and the label change.
  */
-import { sampled } from './samples'
-import { type Voice, clap, hat, kick, reverseCymbal, riser, scratch, subDrop } from './instruments'
+import { ANGELIC, PIANO, VIBES, choir, cuts, instrument, phrase } from './sampleBanks'
+import { clap, hat, kick, reverseCymbal, riser, scratch, subDrop } from './instruments'
 import {
   type CharacterRecipe,
   type Hit,
-  type RenderContext,
   line,
   overrideSounds,
   play,
@@ -32,9 +31,7 @@ import {
   metalHat,
   rewind,
   siren,
-  talkbox,
   tapeStop,
-  voice,
 } from './voices'
 
 const roll = (start: number, count: number, every: number): Hit[] =>
@@ -128,52 +125,60 @@ export function trapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
     'trap-voice-1': {
       label: 'Ad-lib',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['e', 'a'], breath: 0.15 }), [
-          [6, 67, 1],
-          [7, 70, 2],
-          [22, 72, 1],
-          [23, 70, 3],
+        cuts(c, 'trap/lead', [
+          [6, '3'],
+          [7, '1'],
+          [14, '5-low', 0.8],
+          [22, '3'],
+          [23, '2'],
+          [26, '1'],
+          [30, '7', 0.8],
         ]),
     },
     'trap-voice-2': {
       label: 'Coro',
       render: (c) => {
-        for (const top of [0, 3, 7]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['a', 'o'] }), [
-            [0, 60 + top, 14],
-            [16, 56 + top, 14],
-          ])
-        }
+        choir(c, 0, 15, [60, 63, 67, 70])
+        choir(c, 16, 10, [60, 63, 68])
+        choir(c, 27, 4, [58, 62, 65])
       },
     },
     'trap-voice-3': {
       label: 'Eco',
-      render: (c) => {
-        const shout = voice(72, 2 * c.step, { vowels: ['e', 'i'], breath: 0.12 })
-        play(c, shout, [0, [3, 0.5], [6, 0.25], 16, [19, 0.5], [22, 0.25]])
-      },
+      render: (c) =>
+        // Each call comes back a dotted 8th later, quieter, like a delay throw.
+        cuts(c, 'trap/lead', [
+          ...[0, 3, 6, 9].map((s, i) => [s, '3-long', 0.55 ** i] as const),
+          ...[16, 19, 22, 25].map((s, i) => [s, '1-long', 0.55 ** i] as const),
+        ]),
     },
     'trap-voice-4': {
-      label: 'Grave',
+      label: 'Frase soul',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['o', 'u'] }), [
-          [0, 48, 7],
-          [8, 51, 7],
-          [16, 44, 7],
-          [24, 46, 7],
+        phrase(c, 'trap/soul', [
+          [0, '1'],
+          [3, '2'],
+          [6, '3'],
+          [16, '4'],
+          [19, '5'],
+          [27, '6'],
         ]),
     },
     'trap-voice-5': {
-      label: 'Talkbox',
+      label: 'Hook',
       render: (c) =>
-        line(c, (m, d) => talkbox(m, d, ['u', 'a', 'o']), [
-          [0, 67, 3],
-          [3, 70, 3],
-          [6, 72, 2],
-          [12, 70, 4],
-          [16, 67, 3],
-          [19, 63, 3],
-          [22, 65, 6],
+        cuts(c, 'trap/chop', [
+          [0, '5'],
+          [3, '4'],
+          [6, '3'],
+          [8, '1-long'],
+          [14, '7', 0.85],
+          [16, '3'],
+          [19, '4'],
+          [22, '5'],
+          [24, '3'],
+          [27, '2', 0.9],
+          [30, '7', 0.85],
         ]),
     },
     'trap-fx-2': {
@@ -220,37 +225,71 @@ export function housePalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
       label: 'Abierto',
       render: (c) => play(c, metalHat({ open: true, tau: 0.12 }), range(2, 32, 4)),
     },
+    'house-voice-1': {
+      label: 'Hook',
+      render: (c) =>
+        cuts(c, 'house/lead', [
+          [0, '1'],
+          [3, '1', 0.85],
+          [6, '3'],
+          [10, '2'],
+          [13, '1', 0.85],
+          [16, '3'],
+          [19, '3', 0.85],
+          [22, '1'],
+          [26, '7'],
+          [29, '5-low', 0.9],
+        ]),
+    },
     'house-voice-2': {
       label: 'Diva',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['o', 'a', 'e'], vibrato: 0.02 }), [
-          [0, 72, 6],
-          [6, 75, 2],
-          [8, 77, 8],
-          [16, 75, 4],
-          [20, 72, 4],
-          [24, 70, 8],
+        phrase(c, 'house/line', [
+          [0, '1'],
+          [7, '2'],
+          [15, '3'],
+          [19, '4'],
+          [22, '5'],
+          [25, '6'],
+          [28, '7'],
         ]),
+    },
+    'house-voice-3': {
+      label: 'Pad',
+      render: (c) => {
+        choir(c, 0, 8, [60, 65, 68])
+        choir(c, 8, 8, [61, 65, 68])
+        choir(c, 16, 8, [60, 63, 68])
+        choir(c, 24, 8, [58, 63, 67])
+      },
     },
     'house-voice-4': {
       label: 'Grito',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['o', 'a'], breath: 0.2, glideFrom: m - 5 }), [
-          [14, 77, 2],
-          [30, 80, 2],
+        cuts(c, 'house/shot', [
+          [0, 'c'],
+          [14, 'riff'],
+          [22, 'riff', 0.6],
         ]),
     },
     'house-voice-5': {
       label: 'Coro',
       render: (c) => {
-        for (const note of [65, 68, 72]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['u', 'a'] }), [
-            [0, note, 6],
-            [8, note - 3, 6],
-            [16, note - 1, 6],
-            [24, note - 2, 6],
-          ])
-        }
+        const chords = [
+          [65, 68, 72],
+          [65, 68, 73],
+          [63, 68, 72],
+          [63, 67, 70],
+        ]
+        chords.forEach((notes, i) => {
+          for (const [step, length] of [
+            [0, 2],
+            [3, 2],
+            [6, 2],
+          ] as const) {
+            choir(c, i * 8 + step, length, notes, 0.02)
+          }
+        })
       },
     },
     'house-fx-1': {
@@ -305,32 +344,72 @@ export function reggaetonPalette(recipes: CharacterRecipe[]): CharacterRecipe[] 
     'reggaeton-voice-1': {
       label: 'Coro',
       render: (c) => {
-        for (const offset of [0, 3]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['o', 'e'] }), [
-            [0, 69 + offset, 6],
-            [8, 72 + offset, 6],
-            [16, 67 + offset, 6],
-            [24, 71 + offset, 6],
-          ])
-        }
+        const chords = [
+          [60, 64, 69],
+          [60, 65, 69],
+          [60, 64, 67],
+          [59, 62, 67],
+        ]
+        chords.forEach((notes, i) => {
+          choir(c, i * 8, 3, notes, 0.03)
+          choir(c, i * 8 + 3, 4, notes, 0.03)
+        })
       },
     },
     'reggaeton-voice-2': {
       label: 'Ad-lib',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['e', 'i'], breath: 0.18 }), [
-          [14, 76, 1],
-          [15, 74, 2],
-          [30, 72, 1],
-          [31, 69, 1],
+        cuts(c, 'reggaeton/chop', [
+          [6, '3'],
+          [7, '1'],
+          [14, '5'],
+          [15, '4'],
+          [22, '3'],
+          [23, '1'],
+          [30, '7'],
+          [31, '1'],
+        ]),
+    },
+    'reggaeton-voice-3': {
+      label: 'Frase soul',
+      render: (c) =>
+        phrase(c, 'reggaeton/soul', [
+          [0, '1'],
+          [2, '2'],
+          [4, '3'],
+          [11, '4'],
+          [13, '5'],
+          [24, '6'],
+          [27, '7'],
         ]),
     },
     'reggaeton-voice-4': {
-      label: 'Grave',
+      label: 'Respuesta',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['u', 'o'] }), [
-          [0, 57, 14],
-          [16, 55, 14],
+        cuts(c, 'reggaeton/lead', [
+          [8, '1'],
+          [11, '3'],
+          [14, '2'],
+          [24, '7'],
+          [27, '2'],
+          [30, '1'],
+        ]),
+    },
+    'reggaeton-voice-5': {
+      label: 'Melodía',
+      render: (c) =>
+        cuts(c, 'reggaeton/chop', [
+          [0, '5'],
+          [3, '4'],
+          [6, '3'],
+          [8, '4'],
+          [11, '1-long'],
+          [16, '3'],
+          [19, '4'],
+          [22, '5'],
+          [24, '4'],
+          [27, '2'],
+          [30, '7', 0.85],
         ]),
     },
     'reggaeton-fx-1': { label: 'Sirena', render: (c) => play(c, siren(8 * c.step), [16], 0.7) },
@@ -356,57 +435,6 @@ export function reggaetonPalette(recipes: CharacterRecipe[]): CharacterRecipe[] 
 }
 
 /* ---------------------------------------------------------- Boom Bap (D minor, 90) */
-/** Recorded instruments (assets/samples/boom-bap), as [sample name, its MIDI note]. */
-const PIANO = [
-  ['piano-ds3', 51],
-  ['piano-f3', 53],
-  ['piano-a3', 57],
-  ['piano-cs4', 61],
-  ['piano-ds4', 63],
-] as const
-const VIBES = [
-  ['vibes-g4', 67],
-  ['vibes-b4', 71],
-  ['vibes-d5', 74],
-] as const
-
-/** Plays a note from the closest recorded one, so it is never repitched more than needed. */
-const multisampled =
-  (notes: readonly (readonly [string, number])[]) =>
-  (midi: number, duration: number): Voice => {
-    const [name, root] = notes.reduce((best, note) =>
-      Math.abs(note[1] - midi) < Math.abs(best[1] - midi) ? note : best,
-    )
-    return sampled(`boom-bap/${name}`, {
-      transpose: midi - root,
-      maxDuration: duration,
-      release: 0.12,
-    })
-  }
-
-/** Plays recorded notes by name: [step, name, velocity]. */
-const cuts = (
-  c: RenderContext,
-  prefix: string,
-  hits: readonly (readonly [step: number, name: string, velocity?: number])[],
-) => {
-  for (const [step, name, velocity = 1] of hits) {
-    play(c, sampled(`boom-bap/${prefix}-${name}`), [[step, velocity]])
-  }
-}
-
-/** A choir chord: the same sung "ooh" on each note, held for `length` steps. */
-const choir = (c: RenderContext, step: number, length: number, notes: readonly string[]) => {
-  for (const note of notes) {
-    const voice = sampled(`boom-bap/ooh-${note}`, {
-      maxDuration: length * c.step,
-      attack: 0.07,
-      release: 0.15,
-    })
-    play(c, voice, [step], 0.5)
-  }
-}
-
 export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
   return overrideSounds(recipes, {
     'kick-1': {
@@ -429,7 +457,7 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
     'voice-1': {
       label: 'Frase soul',
       render: (c) =>
-        cuts(c, 'soul', [
+        cuts(c, 'boom-bap/soul', [
           [0, '1'],
           [2, '2'],
           [4, '3'],
@@ -442,15 +470,15 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
     'voice-2': {
       label: 'Coro soul',
       render: (c) => {
-        choir(c, 0, 15, ['d4', 'f4', 'a4', 'c5'])
-        choir(c, 16, 9, ['bb3', 'd4', 'f4', 'a4'])
-        choir(c, 26, 5, ['c4', 'e4', 'g4'])
+        choir(c, 0, 15, [62, 65, 69, 72])
+        choir(c, 16, 9, [58, 62, 65, 69])
+        choir(c, 26, 5, [60, 64, 67])
       },
     },
     'voice-3': {
       label: 'Respuesta',
       render: (c) =>
-        cuts(c, 'chop', [
+        cuts(c, 'boom-bap/chop', [
           [6, 'd4'],
           [8, 'f4'],
           [10, 'g4'],
@@ -467,7 +495,7 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
           for (const [step, length] of hits) {
             line(
               c,
-              multisampled(PIANO),
+              instrument(PIANO),
               notes.map((midi) => [step, midi, length] as const),
             )
           }
@@ -488,7 +516,7 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
           ],
         ) // Bbmaj7, the root is left to the bass
         chord([52, 55, 60], [[26, 5]]) // C
-        line(c, multisampled(VIBES), [
+        line(c, instrument(VIBES), [
           [12, 69, 2],
           [14, 72, 5],
           [28, 67, 2],
@@ -499,7 +527,7 @@ export function boomBapPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
     'voice-5': {
       label: 'Hook',
       render: (c) =>
-        cuts(c, 'chop', [
+        cuts(c, 'boom-bap/chop', [
           [0, 'a4'],
           [2, 'g4'],
           [5, 'f4'],
@@ -555,37 +583,61 @@ export function dnbPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
       label: 'Ride',
       render: (c) => play(c, metalHat({ tau: 0.3 }), range(0, 32, 2), 0.6),
     },
+    'dnb-voice-1': {
+      label: 'Pad',
+      render: (c) => {
+        const pad = instrument(ANGELIC, { attack: 0.12, release: 0.2 })
+        for (const midi of [59, 64, 67]) line(c, pad, [[0, midi, 16]])
+        for (const midi of [60, 64, 67]) line(c, pad, [[16, midi, 10]])
+        for (const midi of [57, 62, 66]) line(c, pad, [[26, midi, 6]])
+      },
+    },
     'dnb-voice-2': {
-      label: 'MC',
+      label: 'Chops',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['o', 'a'], breath: 0.25 }), [
-          [0, 64, 1],
-          [2, 64, 1],
-          [4, 67, 2],
-          [16, 64, 1],
-          [18, 62, 1],
-          [20, 59, 2],
+        cuts(c, 'dnb/lead', [
+          [0, '1'],
+          [3, '1', 0.8],
+          [6, '3'],
+          [11, '2'],
+          [16, '1'],
+          [19, '7', 0.9],
+          [22, '5-low'],
+          [27, '7', 0.9],
+          [30, '1', 0.8],
         ]),
     },
     'dnb-voice-3': {
       label: 'Etéreo',
-      render: (c) => {
-        for (const note of [76, 79]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['a', 'e', 'i'], vibrato: 0.02 }), [
-            [0, note, 14],
-            [16, note - 4, 14],
-          ])
-        }
-      },
+      render: (c) =>
+        line(c, instrument(ANGELIC, { attack: 0.06, release: 0.2 }), [
+          [0, 71, 10],
+          [10, 74, 6],
+          [16, 72, 10],
+          [26, 69, 6],
+        ]),
+    },
+    'dnb-voice-4': {
+      label: 'Diva',
+      render: (c) =>
+        phrase(c, 'dnb/line', [
+          [0, '1'],
+          [9, '2'],
+          [18, '3'],
+          [22, '4'],
+          [25, '5'],
+          [28, '7'],
+        ]),
     },
     'dnb-voice-5': {
-      label: 'Talkbox',
+      label: 'Frase soul',
       render: (c) =>
-        line(c, (m, d) => talkbox(m, d, ['u', 'o', 'a']), [
-          [0, 52, 6],
-          [8, 55, 6],
-          [16, 48, 6],
-          [24, 50, 6],
+        phrase(c, 'dnb/soul', [
+          [0, '1'],
+          [4, '2'],
+          [7, '3'],
+          [18, '4'],
+          [22, '5'],
         ]),
     },
     'dnb-fx-2': { label: 'Rewind', render: (c) => play(c, rewind(8 * c.step), [22]) },
@@ -631,29 +683,71 @@ export function afrobeatPalette(recipes: CharacterRecipe[]): CharacterRecipe[] {
           [28, 43, 1],
         ]),
     },
+    'afrobeat-voice-1': {
+      label: 'Hook',
+      render: (c) =>
+        cuts(c, 'afrobeat/chop', [
+          [0, '5'],
+          [3, '5', 0.85],
+          [6, '4'],
+          [8, '3'],
+          [11, '1'],
+          [14, '7', 0.85],
+          [16, '3'],
+          [19, '3', 0.85],
+          [22, '4'],
+          [24, '3'],
+          [27, '1-long'],
+        ]),
+    },
     'afrobeat-voice-2': {
       label: 'Coro',
       render: (c) => {
-        for (const offset of [0, 3]) {
-          line(c, (m, d) => voice(m, d, { vowels: ['e', 'o'] }), [
-            [0, 67 + offset, 3],
-            [3, 70 + offset, 3],
-            [6, 72 + offset, 6],
-            [16, 70 + offset, 3],
-            [19, 67 + offset, 3],
-            [22, 65 + offset, 6],
-          ])
-        }
+        // Call and answer: the group sings short syncopated chords.
+        choir(c, 0, 3, [62, 67, 70], 0.03)
+        choir(c, 3, 3, [62, 67, 70], 0.03)
+        choir(c, 6, 6, [60, 65, 70], 0.03)
+        choir(c, 16, 3, [63, 67, 70], 0.03)
+        choir(c, 19, 3, [63, 67, 70], 0.03)
+        choir(c, 22, 4, [60, 65, 69], 0.03)
+        choir(c, 27, 4, [62, 65, 69], 0.03)
       },
+    },
+    'afrobeat-voice-3': {
+      label: 'Frase soul',
+      render: (c) =>
+        phrase(c, 'afrobeat/soul', [
+          [0, '1'],
+          [3, '2'],
+          [6, '3'],
+          [14, '4'],
+          [16, '5'],
+          [27, '6'],
+          [30, '7'],
+        ]),
     },
     'afrobeat-voice-4': {
       label: 'Ad-lib',
       render: (c) =>
-        line(c, (m, d) => voice(m, d, { vowels: ['e', 'i', 'o'], breath: 0.18 }), [
-          [12, 74, 1],
-          [13, 72, 1],
-          [14, 70, 2],
-          [28, 77, 4],
+        cuts(c, 'afrobeat/lead', [
+          [12, '3'],
+          [13, '2'],
+          [14, '1'],
+          [27, '7'],
+          [28, '1-long'],
+        ]),
+    },
+    'afrobeat-voice-5': {
+      label: 'Llamado',
+      render: (c) =>
+        phrase(c, 'afrobeat/line', [
+          [0, '1'],
+          [6, '2'],
+          [14, '3'],
+          [19, '4'],
+          [22, '5'],
+          [26, '6'],
+          [29, '7'],
         ]),
     },
     'afrobeat-fx-2': {

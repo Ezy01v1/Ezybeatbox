@@ -22,19 +22,27 @@ import { DNB_RECIPES } from './dnbRecipes'
 import { HOUSE_RECIPES } from './houseRecipes'
 import { REGGAETON_RECIPES } from './reggaetonRecipes'
 import { TRAP_RECIPES } from './trapRecipes'
-import { castFor } from './names'
+import {
+  AFROBEAT_MELODY,
+  BOOM_BAP_MELODY,
+  DNB_MELODY,
+  HOUSE_MELODY,
+  REGGAETON_MELODY,
+  TRAP_MELODY,
+} from './melodies'
+import { MELODY_NAMES, castFor } from './names'
 
-const ROLES = ['kick', 'snare', 'hihat', 'bass', 'voice', 'fx'] as const
+const ROLES = ['kick', 'snare', 'hihat', 'bass', 'voice', 'fx', 'melody'] as const
 
 /**
- * A pack base from one sound number per role (kick, snare, hihat, bass, voice, fx), 0 = silent.
+ * A pack base from one sound number per role (kick, snare, hihat, bass, voice, fx, melody), 0 = silent.
  * Sound ids follow the recipes: `<prefix><role>-<n>`.
  */
 function base(
   prefix: string,
   id: string,
   name: string,
-  picks: readonly [number, number, number, number, number, number],
+  picks: readonly [number, number, number, number, number, number, number],
 ): PackBase {
   const sounds: Record<string, string> = {}
   picks.forEach((n, i) => {
@@ -83,16 +91,19 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#7a5bc4',
           voice: '#36b066',
           fx: '#27b6d3',
+          melody: '#3f63d6',
         },
       },
       bases: [
-        base('', 'clasica', 'Clásica', [1, 1, 1, 1, 0, 0]),
-        base('', 'con-flow', 'Con flow', [3, 4, 4, 2, 3, 3]),
-        base('', 'pesada', 'Pesada', [4, 1, 2, 3, 4, 4]),
+        base('', 'clasica', 'Clásica', [1, 1, 1, 1, 0, 0, 0]),
+        base('', 'con-flow', 'Con flow', [3, 4, 4, 2, 3, 3, 1]),
+        base('', 'pesada', 'Pesada', [4, 1, 2, 3, 4, 4, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(boomBapPalette(BOOM_BAP_RECIPES), '', { fx: { half: 3 } }),
+      withVariations([...boomBapPalette(BOOM_BAP_RECIPES), BOOM_BAP_MELODY], '', {
+        fx: { half: 3 },
+      }),
       '',
     ),
     finish: boomBapFinish,
@@ -124,16 +135,17 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#5b3fa8',
           voice: '#cfd6e0',
           fx: '#ff5fa2',
+          melody: '#ffb03a',
         },
       },
       bases: [
-        base('trap-', 'clasica', 'Clásica', [1, 1, 1, 1, 0, 0]),
-        base('trap-', 'rodada', 'Rodada', [3, 5, 3, 2, 1, 2]),
-        base('trap-', 'oscura', 'Oscura', [4, 4, 2, 3, 4, 1]),
+        base('trap-', 'clasica', 'Clásica', [1, 1, 1, 1, 0, 0, 0]),
+        base('trap-', 'rodada', 'Rodada', [3, 5, 3, 2, 1, 2, 1]),
+        base('trap-', 'oscura', 'Oscura', [4, 4, 2, 3, 4, 1, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(trapPalette(TRAP_RECIPES), 'trap-', {
+      withVariations([...trapPalette(TRAP_RECIPES), TRAP_MELODY], 'trap-', {
         bass: { half: 4 },
         fx: { half: 3, swing: 4 },
       }),
@@ -168,16 +180,17 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#6a2fb0',
           voice: '#f07a1a',
           fx: '#2a7de1',
+          melody: '#3fae3a',
         },
       },
       bases: [
-        base('reggaeton-', 'dembow', 'Dembow', [1, 1, 1, 1, 0, 0]),
-        base('reggaeton-', 'perreo', 'Perreo', [2, 5, 3, 2, 3, 3]),
-        base('reggaeton-', 'romantico', 'Romántico', [3, 3, 4, 5, 5, 0]),
+        base('reggaeton-', 'dembow', 'Dembow', [1, 1, 1, 1, 0, 0, 0]),
+        base('reggaeton-', 'perreo', 'Perreo', [2, 5, 3, 2, 3, 3, 1]),
+        base('reggaeton-', 'romantico', 'Romántico', [3, 3, 4, 5, 5, 0, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(reggaetonPalette(REGGAETON_RECIPES), 'reggaeton-', {
+      withVariations([...reggaetonPalette(REGGAETON_RECIPES), REGGAETON_MELODY], 'reggaeton-', {
         voice: { swing: 5 },
         fx: { swing: 2 },
       }),
@@ -214,16 +227,19 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#8b6bff',
           voice: '#ff9a3c',
           fx: '#6bffb0',
+          melody: '#c8f25a',
         },
       },
       bases: [
-        base('house-', 'clasico', 'Clásico', [1, 1, 1, 1, 1, 0]),
-        base('house-', 'deep', 'Deep', [2, 4, 4, 4, 3, 0]),
-        base('house-', 'pista', 'Pista', [3, 5, 5, 2, 5, 1]),
+        base('house-', 'clasico', 'Clásico', [1, 1, 1, 1, 1, 0, 0]),
+        base('house-', 'deep', 'Deep', [2, 4, 4, 4, 3, 0, 1]),
+        base('house-', 'pista', 'Pista', [3, 5, 5, 2, 5, 1, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(housePalette(HOUSE_RECIPES), 'house-', { fx: { swing: 5 } }),
+      withVariations([...housePalette(HOUSE_RECIPES), HOUSE_MELODY], 'house-', {
+        fx: { swing: 5 },
+      }),
       'house-',
       { fx: { stop: 5 } },
     ),
@@ -256,16 +272,17 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#4a7dff',
           voice: '#c79bff',
           fx: '#ff9f1c',
+          melody: '#5ce1ff',
         },
       },
       bases: [
-        base('dnb-', 'liquid', 'Liquid', [1, 2, 1, 2, 1, 0]),
-        base('dnb-', 'jungla', 'Jungla', [3, 3, 2, 1, 2, 2]),
-        base('dnb-', 'medio-tiempo', 'Medio tiempo', [5, 5, 3, 4, 4, 3]),
+        base('dnb-', 'liquid', 'Liquid', [1, 2, 1, 2, 1, 0, 0]),
+        base('dnb-', 'jungla', 'Jungla', [3, 3, 2, 1, 2, 2, 1]),
+        base('dnb-', 'medio-tiempo', 'Medio tiempo', [5, 5, 3, 4, 4, 3, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(dnbPalette(DNB_RECIPES), 'dnb-', {
+      withVariations([...dnbPalette(DNB_RECIPES), DNB_MELODY], 'dnb-', {
         voice: { swing: 2 },
         fx: { half: 4 },
       }),
@@ -302,16 +319,19 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
           bass: '#7b2d8b',
           voice: '#e05780',
           fx: '#2f6fd6',
+          melody: '#ff9f6b',
         },
       },
       bases: [
-        base('afrobeat-', 'afrobeats', 'Afrobeats', [1, 1, 1, 1, 1, 0]),
-        base('afrobeat-', 'amapiano', 'Amapiano', [3, 2, 5, 2, 3, 0]),
-        base('afrobeat-', 'fiesta', 'Fiesta', [4, 5, 4, 4, 5, 2]),
+        base('afrobeat-', 'afrobeats', 'Afrobeats', [1, 1, 1, 1, 1, 0, 0]),
+        base('afrobeat-', 'amapiano', 'Amapiano', [3, 2, 5, 2, 3, 0, 1]),
+        base('afrobeat-', 'fiesta', 'Fiesta', [4, 5, 4, 4, 5, 2, 0]),
       ],
     },
     recipes: withFills(
-      withVariations(afrobeatPalette(AFROBEAT_RECIPES), 'afrobeat-', { fx: { half: 3 } }),
+      withVariations([...afrobeatPalette(AFROBEAT_RECIPES), AFROBEAT_MELODY], 'afrobeat-', {
+        fx: { half: 3 },
+      }),
       'afrobeat-',
     ),
     finish: afrobeatFinish,
@@ -321,5 +341,5 @@ const PACKS: Omit<PlaceholderPack, 'names'>[] = [
 /** Packs generated by `npm run generate:placeholders`, each with its own random cast. */
 export const PLACEHOLDER_PACKS: PlaceholderPack[] = PACKS.map((pack, i) => ({
   ...pack,
-  names: castFor(i, pack.recipes.length),
+  names: [...castFor(i, 6), MELODY_NAMES[i] as string],
 }))

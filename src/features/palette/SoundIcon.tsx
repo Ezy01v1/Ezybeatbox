@@ -10,7 +10,7 @@ import { PALETTE_KEYS_HINT_ID } from './keys'
 /**
  * A palette sound. Drag it onto any character, or tap/click it (or press Enter/Space) to
  * place it where `placeSound` decides: that is the accessible fallback to drag & drop. With the
- * keyboard, 1–6 put it on that character instead (stage order), e.g. two kicks at once.
+ * keyboard, 1–7 put it on that character instead (stage order), e.g. two kicks at once.
  * `character` is the sound's section (color, glyph), not where it must go.
  */
 export function SoundIcon({

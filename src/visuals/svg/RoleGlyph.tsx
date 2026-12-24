@@ -53,6 +53,19 @@ const GLYPHS: Record<CharacterRole, React.ReactNode> = {
       fill="currentColor"
     />
   ),
+  melody: (
+    <>
+      <ellipse cx="6.5" cy="17.5" rx="3.5" ry="2.8" fill="currentColor" />
+      <ellipse cx="17" cy="15.5" rx="3.5" ry="2.8" fill="currentColor" />
+      <path
+        d="M9 17.5V6l10.5-2.2v11.7M9 9.2l10.5-2.2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
 }
 
 /** Works standalone or nested inside another SVG (pass x/y/width/height). */

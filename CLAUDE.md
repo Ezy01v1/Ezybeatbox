@@ -1,6 +1,6 @@
 # EzyBeatbox — guía para agentes
 
-App web de "6 personajes con loops cuantizados al compás" (juego casual de beatbox). Autor: Daniel (beatboxer, ingeniero). Arquitectura en `docs/ARCHITECTURE.md`.
+App web de "7 personajes con loops cuantizados al compás" (juego casual de beatbox). Autor: Daniel (beatboxer, ingeniero). Arquitectura en `docs/ARCHITECTURE.md`.
 
 ## Al empezar y al terminar una sesión
 

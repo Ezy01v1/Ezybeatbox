@@ -37,7 +37,7 @@ describe('parseManifest', () => {
     expect(parseManifest(manifest)).toEqual(manifest)
   })
 
-  it('requires exactly 6 characters', () => {
+  it('requires exactly 7 characters', () => {
     const manifest = makeTestManifest()
     expectInvalid({ ...manifest, characters: manifest.characters.slice(0, 5) }, /characters/)
   })
@@ -110,6 +110,7 @@ describe('parseManifest', () => {
         bass: '#2a3550',
         voice: '#b03a7a',
         fx: '#5b8fb9',
+        melody: '#4d7c0f',
       },
     }
 

@@ -83,7 +83,7 @@ describe('App', () => {
       const heading = await screen.findByRole('heading', { level: 2, name: 'Other Pack' })
       const card = heading.closest('article')
       expect(card).not.toBeNull()
-      expect(within(card as HTMLElement).getByText('140 BPM · 6 voces')).toBeInTheDocument()
+      expect(within(card as HTMLElement).getByText('140 BPM · 7 voces')).toBeInTheDocument()
 
       await user.click(screen.getByRole('button', { name: 'Explorar Other Pack' }))
       await screen.findByRole('main', { name: 'Escenario' })
@@ -143,13 +143,13 @@ describe('App', () => {
     })
   })
 
-  it('enters the stage with 6 silent characters and a palette', async () => {
+  it('enters the stage with 7 silent characters and a palette', async () => {
     const { user } = renderApp()
     await enterStage(user)
 
-    expect(screen.getAllByRole('region', { name: /En silencio/ })).toHaveLength(6)
+    expect(screen.getAllByRole('region', { name: /En silencio/ })).toHaveLength(7)
     const palette = screen.getByRole('navigation', { name: 'Sonidos' })
-    expect(within(palette).getAllByRole('button')).toHaveLength(12)
+    expect(within(palette).getAllByRole('button')).toHaveLength(14)
   })
 
   it('tap on a palette sound queues it, and it plays on the next bar', async () => {

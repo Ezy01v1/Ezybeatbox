@@ -26,7 +26,8 @@
       "hihat": "#5ce1ff",
       "bass": "#8b6bff",
       "voice": "#ff9a3c",
-      "fx": "#6bffb0"
+      "fx": "#6bffb0",
+      "melody": "#c8f25a"
     }
   },
   "bases": [
@@ -49,7 +50,8 @@
         "snare": "house-snare-4",
         "hihat": "house-hihat-4",
         "bass": "house-bass-4",
-        "voice": "house-voice-3"
+        "voice": "house-voice-3",
+        "melody": "house-melody-1"
       }
     },
     {
@@ -370,7 +372,7 @@
       "sounds": [
         {
           "id": "house-voice-1",
-          "label": "Piano",
+          "label": "Hook",
           "file": "voice/house-voice-1.ogg",
           "fallback": "voice/house-voice-1.m4a"
         },
@@ -400,7 +402,7 @@
         },
         {
           "id": "house-voice-6",
-          "label": "Piano swing",
+          "label": "Hook swing",
           "file": "voice/house-voice-6.ogg",
           "fallback": "voice/house-voice-6.m4a"
         },
@@ -412,7 +414,7 @@
         },
         {
           "id": "house-voice-8",
-          "label": "Piano + remate",
+          "label": "Hook + remate",
           "file": "voice/house-voice-8.ogg",
           "fallback": "voice/house-voice-8.m4a"
         },
@@ -424,7 +426,7 @@
         },
         {
           "id": "house-voice-10",
-          "label": "Piano con corte",
+          "label": "Hook con corte",
           "file": "voice/house-voice-10.ogg",
           "fallback": "voice/house-voice-10.m4a"
         },
@@ -507,6 +509,80 @@
           "label": "Barrido ×2",
           "file": "fx/house-fx-11.ogg",
           "fallback": "fx/house-fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Dani",
+      "sounds": [
+        {
+          "id": "house-melody-1",
+          "label": "Piano",
+          "file": "melody/house-melody-1.ogg",
+          "fallback": "melody/house-melody-1.m4a"
+        },
+        {
+          "id": "house-melody-2",
+          "label": "Órgano",
+          "file": "melody/house-melody-2.ogg",
+          "fallback": "melody/house-melody-2.m4a"
+        },
+        {
+          "id": "house-melody-3",
+          "label": "Rhodes",
+          "file": "melody/house-melody-3.ogg",
+          "fallback": "melody/house-melody-3.m4a"
+        },
+        {
+          "id": "house-melody-4",
+          "label": "Saxo",
+          "file": "melody/house-melody-4.ogg",
+          "fallback": "melody/house-melody-4.m4a"
+        },
+        {
+          "id": "house-melody-5",
+          "label": "Marimba",
+          "file": "melody/house-melody-5.ogg",
+          "fallback": "melody/house-melody-5.m4a"
+        },
+        {
+          "id": "house-melody-6",
+          "label": "Piano swing",
+          "file": "melody/house-melody-6.ogg",
+          "fallback": "melody/house-melody-6.m4a"
+        },
+        {
+          "id": "house-melody-7",
+          "label": "Órgano ½",
+          "file": "melody/house-melody-7.ogg",
+          "fallback": "melody/house-melody-7.m4a"
+        },
+        {
+          "id": "house-melody-8",
+          "label": "Piano + remate",
+          "file": "melody/house-melody-8.ogg",
+          "fallback": "melody/house-melody-8.m4a"
+        },
+        {
+          "id": "house-melody-9",
+          "label": "Rhodes + remate",
+          "file": "melody/house-melody-9.ogg",
+          "fallback": "melody/house-melody-9.m4a"
+        },
+        {
+          "id": "house-melody-10",
+          "label": "Piano con corte",
+          "file": "melody/house-melody-10.ogg",
+          "fallback": "melody/house-melody-10.m4a"
+        },
+        {
+          "id": "house-melody-11",
+          "label": "Órgano ×2",
+          "file": "melody/house-melody-11.ogg",
+          "fallback": "melody/house-melody-11.m4a"
         }
       ]
     }

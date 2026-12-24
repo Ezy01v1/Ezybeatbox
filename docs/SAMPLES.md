@@ -90,7 +90,7 @@ Los encoders MP3 agregan silencio al inicio del archivo (~25 ms) y la mayoría d
 
 ## Grabaciones CC0
 
-Las voces de `boom-bap-01` usan grabaciones reales de dominio público. Las notas ya cortadas y afinadas están en `assets/samples/`, con su origen y licencia en [`CREDITS.md`](../assets/samples/CREDITS.md). El generador las toca como un instrumento más (`sampled` en `scripts/placeholders/samples.ts`), así que las variaciones y la duración exacta funcionan igual.
+Las secciones Voice y Melodía de los seis packs usan grabaciones reales de dominio público. Las notas ya cortadas y afinadas están en `assets/samples/`, con su origen y licencia en [`CREDITS.md`](../assets/samples/CREDITS.md). El generador las toca como un instrumento más (`sampled` en `scripts/placeholders/samples.ts`; los bancos están en `sampleBanks.ts` y las melodías en `melodies.ts`), así que las variaciones y la duración exacta funcionan igual.
 
 ## Placeholders
 

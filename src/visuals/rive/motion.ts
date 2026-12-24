@@ -9,6 +9,7 @@ const RESPONSE: Record<CharacterRole, readonly [attack: number, release: number]
   bass: [0.025, 0.18],
   voice: [0.03, 0.14],
   fx: [0.02, 0.16],
+  melody: [0.02, 0.15],
 }
 
 export function followRiveLevel(

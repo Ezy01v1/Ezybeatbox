@@ -72,6 +72,7 @@ const LABELS: Record<CharacterRole, string> = {
   bass: 'Bass',
   voice: 'Voice',
   fx: 'FX',
+  melody: 'Melody',
 }
 
 function keyed(id: string, property: string, value: number): string {
@@ -344,6 +345,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   let failed = false
   for (const role of CHARACTER_ROLES) {
     const dir = join(root, 'assets', 'rive', role)
+    mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'scene.rml'), sceneFor(role, manifest.theme.roles[role]))
     if (previews && !renderPreviews(role)) failed = true
     if (!verify) {

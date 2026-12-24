@@ -26,7 +26,8 @@
       "hihat": "#f0b93a",
       "bass": "#7a5bc4",
       "voice": "#36b066",
-      "fx": "#27b6d3"
+      "fx": "#27b6d3",
+      "melody": "#3f63d6"
     }
   },
   "bases": [
@@ -49,7 +50,8 @@
         "hihat": "hihat-4",
         "bass": "bass-2",
         "voice": "voice-3",
-        "fx": "fx-3"
+        "fx": "fx-3",
+        "melody": "melody-1"
       }
     },
     {
@@ -507,6 +509,80 @@
           "label": "Rewind ×2",
           "file": "fx/fx-11.ogg",
           "fallback": "fx/fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Lío",
+      "sounds": [
+        {
+          "id": "melody-1",
+          "label": "Rhodes",
+          "file": "melody/melody-1.ogg",
+          "fallback": "melody/melody-1.m4a"
+        },
+        {
+          "id": "melody-2",
+          "label": "Saxo",
+          "file": "melody/melody-2.ogg",
+          "fallback": "melody/melody-2.m4a"
+        },
+        {
+          "id": "melody-3",
+          "label": "Arpa",
+          "file": "melody/melody-3.ogg",
+          "fallback": "melody/melody-3.m4a"
+        },
+        {
+          "id": "melody-4",
+          "label": "Flauta",
+          "file": "melody/melody-4.ogg",
+          "fallback": "melody/melody-4.m4a"
+        },
+        {
+          "id": "melody-5",
+          "label": "Vibráfono",
+          "file": "melody/melody-5.ogg",
+          "fallback": "melody/melody-5.m4a"
+        },
+        {
+          "id": "melody-6",
+          "label": "Rhodes swing",
+          "file": "melody/melody-6.ogg",
+          "fallback": "melody/melody-6.m4a"
+        },
+        {
+          "id": "melody-7",
+          "label": "Saxo ½",
+          "file": "melody/melody-7.ogg",
+          "fallback": "melody/melody-7.m4a"
+        },
+        {
+          "id": "melody-8",
+          "label": "Rhodes + remate",
+          "file": "melody/melody-8.ogg",
+          "fallback": "melody/melody-8.m4a"
+        },
+        {
+          "id": "melody-9",
+          "label": "Arpa + remate",
+          "file": "melody/melody-9.ogg",
+          "fallback": "melody/melody-9.m4a"
+        },
+        {
+          "id": "melody-10",
+          "label": "Rhodes con corte",
+          "file": "melody/melody-10.ogg",
+          "fallback": "melody/melody-10.m4a"
+        },
+        {
+          "id": "melody-11",
+          "label": "Saxo ×2",
+          "file": "melody/melody-11.ogg",
+          "fallback": "melody/melody-11.m4a"
         }
       ]
     }

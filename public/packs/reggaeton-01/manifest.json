@@ -26,7 +26,8 @@
       "hihat": "#1f9e8f",
       "bass": "#6a2fb0",
       "voice": "#f07a1a",
-      "fx": "#2a7de1"
+      "fx": "#2a7de1",
+      "melody": "#3fae3a"
     }
   },
   "bases": [
@@ -49,7 +50,8 @@
         "hihat": "reggaeton-hihat-3",
         "bass": "reggaeton-bass-2",
         "voice": "reggaeton-voice-3",
-        "fx": "reggaeton-fx-3"
+        "fx": "reggaeton-fx-3",
+        "melody": "reggaeton-melody-1"
       }
     },
     {
@@ -381,13 +383,13 @@
         },
         {
           "id": "reggaeton-voice-3",
-          "label": "Piano",
+          "label": "Frase soul",
           "file": "voice/reggaeton-voice-3.ogg",
           "fallback": "voice/reggaeton-voice-3.m4a"
         },
         {
           "id": "reggaeton-voice-4",
-          "label": "Grave",
+          "label": "Respuesta",
           "file": "voice/reggaeton-voice-4.ogg",
           "fallback": "voice/reggaeton-voice-4.m4a"
         },
@@ -417,7 +419,7 @@
         },
         {
           "id": "reggaeton-voice-9",
-          "label": "Piano + remate",
+          "label": "Frase soul + remate",
           "file": "voice/reggaeton-voice-9.ogg",
           "fallback": "voice/reggaeton-voice-9.m4a"
         },
@@ -506,6 +508,80 @@
           "label": "Bocina ×2",
           "file": "fx/reggaeton-fx-11.ogg",
           "fallback": "fx/reggaeton-fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Bri",
+      "sounds": [
+        {
+          "id": "reggaeton-melody-1",
+          "label": "Guitarra",
+          "file": "melody/reggaeton-melody-1.ogg",
+          "fallback": "melody/reggaeton-melody-1.m4a"
+        },
+        {
+          "id": "reggaeton-melody-2",
+          "label": "Piano",
+          "file": "melody/reggaeton-melody-2.ogg",
+          "fallback": "melody/reggaeton-melody-2.m4a"
+        },
+        {
+          "id": "reggaeton-melody-3",
+          "label": "Marimba",
+          "file": "melody/reggaeton-melody-3.ogg",
+          "fallback": "melody/reggaeton-melody-3.m4a"
+        },
+        {
+          "id": "reggaeton-melody-4",
+          "label": "Flauta",
+          "file": "melody/reggaeton-melody-4.ogg",
+          "fallback": "melody/reggaeton-melody-4.m4a"
+        },
+        {
+          "id": "reggaeton-melody-5",
+          "label": "Campanas",
+          "file": "melody/reggaeton-melody-5.ogg",
+          "fallback": "melody/reggaeton-melody-5.m4a"
+        },
+        {
+          "id": "reggaeton-melody-6",
+          "label": "Guitarra swing",
+          "file": "melody/reggaeton-melody-6.ogg",
+          "fallback": "melody/reggaeton-melody-6.m4a"
+        },
+        {
+          "id": "reggaeton-melody-7",
+          "label": "Piano ½",
+          "file": "melody/reggaeton-melody-7.ogg",
+          "fallback": "melody/reggaeton-melody-7.m4a"
+        },
+        {
+          "id": "reggaeton-melody-8",
+          "label": "Guitarra + remate",
+          "file": "melody/reggaeton-melody-8.ogg",
+          "fallback": "melody/reggaeton-melody-8.m4a"
+        },
+        {
+          "id": "reggaeton-melody-9",
+          "label": "Marimba + remate",
+          "file": "melody/reggaeton-melody-9.ogg",
+          "fallback": "melody/reggaeton-melody-9.m4a"
+        },
+        {
+          "id": "reggaeton-melody-10",
+          "label": "Guitarra con corte",
+          "file": "melody/reggaeton-melody-10.ogg",
+          "fallback": "melody/reggaeton-melody-10.m4a"
+        },
+        {
+          "id": "reggaeton-melody-11",
+          "label": "Piano ×2",
+          "file": "melody/reggaeton-melody-11.ogg",
+          "fallback": "melody/reggaeton-melody-11.m4a"
         }
       ]
     }

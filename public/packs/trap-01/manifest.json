@@ -26,7 +26,8 @@
       "hihat": "#a8f04a",
       "bass": "#5b3fa8",
       "voice": "#cfd6e0",
-      "fx": "#ff5fa2"
+      "fx": "#ff5fa2",
+      "melody": "#ffb03a"
     }
   },
   "bases": [
@@ -49,7 +50,8 @@
         "hihat": "trap-hihat-3",
         "bass": "trap-bass-2",
         "voice": "trap-voice-1",
-        "fx": "trap-fx-2"
+        "fx": "trap-fx-2",
+        "melody": "trap-melody-1"
       }
     },
     {
@@ -388,13 +390,13 @@
         },
         {
           "id": "trap-voice-4",
-          "label": "Grave",
+          "label": "Frase soul",
           "file": "voice/trap-voice-4.ogg",
           "fallback": "voice/trap-voice-4.m4a"
         },
         {
           "id": "trap-voice-5",
-          "label": "Talkbox",
+          "label": "Hook",
           "file": "voice/trap-voice-5.ogg",
           "fallback": "voice/trap-voice-5.m4a"
         },
@@ -507,6 +509,80 @@
           "label": "Tape stop ×2",
           "file": "fx/trap-fx-11.ogg",
           "fallback": "fx/trap-fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Nilo",
+      "sounds": [
+        {
+          "id": "trap-melody-1",
+          "label": "Campanas",
+          "file": "melody/trap-melody-1.ogg",
+          "fallback": "melody/trap-melody-1.m4a"
+        },
+        {
+          "id": "trap-melody-2",
+          "label": "Flauta",
+          "file": "melody/trap-melody-2.ogg",
+          "fallback": "melody/trap-melody-2.m4a"
+        },
+        {
+          "id": "trap-melody-3",
+          "label": "Piano oscuro",
+          "file": "melody/trap-melody-3.ogg",
+          "fallback": "melody/trap-melody-3.m4a"
+        },
+        {
+          "id": "trap-melody-4",
+          "label": "Arpa",
+          "file": "melody/trap-melody-4.ogg",
+          "fallback": "melody/trap-melody-4.m4a"
+        },
+        {
+          "id": "trap-melody-5",
+          "label": "Kalimba",
+          "file": "melody/trap-melody-5.ogg",
+          "fallback": "melody/trap-melody-5.m4a"
+        },
+        {
+          "id": "trap-melody-6",
+          "label": "Campanas swing",
+          "file": "melody/trap-melody-6.ogg",
+          "fallback": "melody/trap-melody-6.m4a"
+        },
+        {
+          "id": "trap-melody-7",
+          "label": "Flauta ½",
+          "file": "melody/trap-melody-7.ogg",
+          "fallback": "melody/trap-melody-7.m4a"
+        },
+        {
+          "id": "trap-melody-8",
+          "label": "Campanas + remate",
+          "file": "melody/trap-melody-8.ogg",
+          "fallback": "melody/trap-melody-8.m4a"
+        },
+        {
+          "id": "trap-melody-9",
+          "label": "Piano oscuro + remate",
+          "file": "melody/trap-melody-9.ogg",
+          "fallback": "melody/trap-melody-9.m4a"
+        },
+        {
+          "id": "trap-melody-10",
+          "label": "Campanas con corte",
+          "file": "melody/trap-melody-10.ogg",
+          "fallback": "melody/trap-melody-10.m4a"
+        },
+        {
+          "id": "trap-melody-11",
+          "label": "Flauta ×2",
+          "file": "melody/trap-melody-11.ogg",
+          "fallback": "melody/trap-melody-11.m4a"
         }
       ]
     }

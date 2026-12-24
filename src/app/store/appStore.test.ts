@@ -16,7 +16,7 @@ describe('appStore', () => {
     expect(state.phase).toBe('ready')
     expect(state.contextState).toBe('running')
     expect(state.manifest?.id).toBe('test-pack')
-    expect(Object.keys(state.slots)).toHaveLength(6)
+    expect(Object.keys(state.slots)).toHaveLength(7)
     expect(state.slots.kick?.status).toBe('empty')
   })
 

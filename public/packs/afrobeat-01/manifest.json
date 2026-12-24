@@ -26,7 +26,8 @@
       "hihat": "#1b998b",
       "bass": "#7b2d8b",
       "voice": "#e05780",
-      "fx": "#2f6fd6"
+      "fx": "#2f6fd6",
+      "melody": "#ff9f6b"
     }
   },
   "bases": [
@@ -49,7 +50,8 @@
         "snare": "afrobeat-snare-2",
         "hihat": "afrobeat-hihat-5",
         "bass": "afrobeat-bass-2",
-        "voice": "afrobeat-voice-3"
+        "voice": "afrobeat-voice-3",
+        "melody": "afrobeat-melody-1"
       }
     },
     {
@@ -370,7 +372,7 @@
       "sounds": [
         {
           "id": "afrobeat-voice-1",
-          "label": "Guitarra",
+          "label": "Hook",
           "file": "voice/afrobeat-voice-1.ogg",
           "fallback": "voice/afrobeat-voice-1.m4a"
         },
@@ -382,7 +384,7 @@
         },
         {
           "id": "afrobeat-voice-3",
-          "label": "Piano",
+          "label": "Frase soul",
           "file": "voice/afrobeat-voice-3.ogg",
           "fallback": "voice/afrobeat-voice-3.m4a"
         },
@@ -394,13 +396,13 @@
         },
         {
           "id": "afrobeat-voice-5",
-          "label": "Marimba",
+          "label": "Llamado",
           "file": "voice/afrobeat-voice-5.ogg",
           "fallback": "voice/afrobeat-voice-5.m4a"
         },
         {
           "id": "afrobeat-voice-6",
-          "label": "Guitarra swing",
+          "label": "Hook swing",
           "file": "voice/afrobeat-voice-6.ogg",
           "fallback": "voice/afrobeat-voice-6.m4a"
         },
@@ -412,19 +414,19 @@
         },
         {
           "id": "afrobeat-voice-8",
-          "label": "Guitarra + remate",
+          "label": "Hook + remate",
           "file": "voice/afrobeat-voice-8.ogg",
           "fallback": "voice/afrobeat-voice-8.m4a"
         },
         {
           "id": "afrobeat-voice-9",
-          "label": "Piano + remate",
+          "label": "Frase soul + remate",
           "file": "voice/afrobeat-voice-9.ogg",
           "fallback": "voice/afrobeat-voice-9.m4a"
         },
         {
           "id": "afrobeat-voice-10",
-          "label": "Guitarra con corte",
+          "label": "Hook con corte",
           "file": "voice/afrobeat-voice-10.ogg",
           "fallback": "voice/afrobeat-voice-10.m4a"
         },
@@ -507,6 +509,80 @@
           "label": "Talking drum ×2",
           "file": "fx/afrobeat-fx-11.ogg",
           "fallback": "fx/afrobeat-fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Ámbar",
+      "sounds": [
+        {
+          "id": "afrobeat-melody-1",
+          "label": "Guitarra",
+          "file": "melody/afrobeat-melody-1.ogg",
+          "fallback": "melody/afrobeat-melody-1.m4a"
+        },
+        {
+          "id": "afrobeat-melody-2",
+          "label": "Kalimba",
+          "file": "melody/afrobeat-melody-2.ogg",
+          "fallback": "melody/afrobeat-melody-2.m4a"
+        },
+        {
+          "id": "afrobeat-melody-3",
+          "label": "Balafón",
+          "file": "melody/afrobeat-melody-3.ogg",
+          "fallback": "melody/afrobeat-melody-3.m4a"
+        },
+        {
+          "id": "afrobeat-melody-4",
+          "label": "Piano",
+          "file": "melody/afrobeat-melody-4.ogg",
+          "fallback": "melody/afrobeat-melody-4.m4a"
+        },
+        {
+          "id": "afrobeat-melody-5",
+          "label": "Saxo",
+          "file": "melody/afrobeat-melody-5.ogg",
+          "fallback": "melody/afrobeat-melody-5.m4a"
+        },
+        {
+          "id": "afrobeat-melody-6",
+          "label": "Guitarra swing",
+          "file": "melody/afrobeat-melody-6.ogg",
+          "fallback": "melody/afrobeat-melody-6.m4a"
+        },
+        {
+          "id": "afrobeat-melody-7",
+          "label": "Kalimba ½",
+          "file": "melody/afrobeat-melody-7.ogg",
+          "fallback": "melody/afrobeat-melody-7.m4a"
+        },
+        {
+          "id": "afrobeat-melody-8",
+          "label": "Guitarra + remate",
+          "file": "melody/afrobeat-melody-8.ogg",
+          "fallback": "melody/afrobeat-melody-8.m4a"
+        },
+        {
+          "id": "afrobeat-melody-9",
+          "label": "Balafón + remate",
+          "file": "melody/afrobeat-melody-9.ogg",
+          "fallback": "melody/afrobeat-melody-9.m4a"
+        },
+        {
+          "id": "afrobeat-melody-10",
+          "label": "Guitarra con corte",
+          "file": "melody/afrobeat-melody-10.ogg",
+          "fallback": "melody/afrobeat-melody-10.m4a"
+        },
+        {
+          "id": "afrobeat-melody-11",
+          "label": "Kalimba ×2",
+          "file": "melody/afrobeat-melody-11.ogg",
+          "fallback": "melody/afrobeat-melody-11.m4a"
         }
       ]
     }

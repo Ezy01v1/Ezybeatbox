@@ -3,7 +3,7 @@
 > **Fuente de verdad de lo que falta.** Vive en el repo para que esté igual en cualquier PC o cuenta.
 > Al terminar algo: márcalo `[x]`, muévelo a "Hecho recientemente" con la fecha y haz commit junto con el cambio.
 >
-> Última actualización: **2026-12-23**. El código de los seis géneros y la PWA está en `main`. Quedan la revisión de sonido, la publicación de la app y las pruebas en dispositivos reales.
+> Última actualización: **2026-12-24**. El código de los seis géneros y la PWA está en `main`. Quedan la revisión de sonido, la publicación de la app y las pruebas en dispositivos reales.
 
 ## Estado en una línea
 
@@ -29,7 +29,7 @@ Para retomar en la otra PC, sigue los pasos del final del archivo.
    - Ya hay **11 sonidos por sección**. Queda 1 lugar libre por sección. Agregar ids nuevos al final preserva las mezclas guardadas.
    - El borrador anterior de remate y redoble, con los audios que se llegaron a generar, queda en la rama `codex/respaldo-remates-2026-11-08`.
 2. [ ] **Recoger la opinión de Daniel sobre «Sorpréndeme», «Drop» y BPM en vivo.** Las tres funciones ya están implementadas y tienen pruebas. Queda decidir si el rango de ±15 % alcanza y si conviene conservar el tono al cambiar de tempo. En el instante anterior al cambio puede oírse el nuevo tono por la anticipación de `playbackRate`.
-3. [ ] **Voces grabadas CC0 (piloto en Boom Bap).** Las 11 voces ya usan grabaciones reales. Falta que Daniel las escuche. Si le gustan, llevar el mismo método a los otros cinco géneros. Origen y licencias en `assets/samples/CREDITS.md`.
+3. [x] **Voces CC0 en los seis géneros y sección Melodía.** Daniel las escuchó y las aprobó (2026-12-24). Origen y licencias en `assets/samples/CREDITS.md`.
 4. [ ] **Incorporar golpes CC0 o grabados por Daniel** para las voces, los FX y algunos golpes de batería.
 5. [ ] **Implementar la Loop Station** después de publicar la app para probar el micrófono en el celular. Los contratos están en `src/extensions/loopStation.ts` y `src/extensions/userSounds.ts`. El diseño está en `docs/EXTENSIONS.md`.
 
@@ -83,7 +83,8 @@ Detalle completo en `docs/QA.md`. Lo más importante:
 - [x] **Escuchar los loops con audífonos de cable.** Daniel confirmó que se escuchan bien.
 - [x] **Reproducción prolongada en Trap:** seis capas durante 5 min 40 s, sin desfase perceptible con audífonos de cable.
 - [ ] **Arrastre con el dedo en un celular real:** arrastrar hacia arriba asigna el sonido; deslizar en horizontal sobre la paleta hace scroll.
-- [ ] **FPS en un celular de gama media** (Chrome DevTools remoto): unos 60 fps con los 6 personajes sonando.
+- [ ] **Botones M/S/✕ con 7 personajes en el celular:** hay 4 por fila y miden 24 px de ancho a 375 px (20 px a 320 px). Comprobar que se pulsan bien.
+- [ ] **FPS en un celular de gama media** (Chrome DevTools remoto): unos 60 fps con los 7 personajes sonando.
 - [ ] **Safari / iOS:**
   - [ ] Que el `.m4a` dure exacto (sin avisos de duración al cargar).
   - [ ] Que la exportación de audio funcione.
@@ -94,7 +95,7 @@ Detalle completo en `docs/QA.md`. Lo más importante:
 
 ## 4. Decisiones abiertas
 
-- [ ] **¿Un 7.º personaje "Tú" para los sonidos de la Loop Station?** Por ahora los sonidos de usuario van en uno de los 6 personajes; el número fijo de personajes es `CHARACTER_COUNT = 6` en `src/core/packs/schema.ts`.
+- [ ] **¿Un personaje "Tú" aparte para los sonidos de la Loop Station?** El 7.º personaje ya existe y es Melodía. Por ahora los sonidos de usuario irían en cualquiera de los 7 (`CHARACTER_COUNT` en `src/core/packs/schema.ts`).
 - [ ] **Hosting:** Vercel, Netlify o GitHub Pages (lo decide Daniel al hacer el deploy desde su otra cuenta).
 - [ ] **¿2D o 3D para los personajes?** Daniel tiene cuenta de Meshy y preguntó por 3D. Recomendación: mantener 2D en SVG propio (desde el 2026-11-06 ya no se usa Rive). El 3D sumaría peso y otro pipeline de animación.
 - [ ] **¿Borrar la rama local `respaldo/portada-neutra-pc1`** de la PC1, una vez que esté claro que no se necesita más su código?
@@ -124,6 +125,10 @@ Orden sugerido en `docs/EXTENSIONS.md`:
 ---
 
 ## Hecho recientemente
+
+- **2026-12-24.** 7.º personaje, **Melodía**, en los seis géneros: 11 sonidos por pack con instrumentos grabados (Rhodes, piano, saxo, flauta, arpa, guitarra, kalimba, marimba…), dibujo propio, un nombre por género y un lugar en la segunda base de cada pack. Los mixes y links de seis personajes siguen abriendo.
+
+- **2026-12-24.** Voces grabadas CC0 en Trap, Reggaetón, House, Drum & Bass y Afrobeat, con los mismos ids. Los pianos, guitarras y marimbas que estaban en Voice pasan a Melodía. Comprobado en Chrome: los siete personajes suenan en los seis packs, sin errores en consola.
 
 - **2026-12-23.** Piloto de voces grabadas en Boom Bap: frase soul, coro, respuesta, piano con vibráfono y hook, todo CC0 y en Re menor. Sustituyen a la voz sintética, con los mismos ids, así que las mezclas guardadas siguen funcionando pero suenan distinto.
 

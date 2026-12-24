@@ -36,13 +36,13 @@ export function StageScreen({ manifest }: { manifest: PackManifest }) {
           </div>
           {/*
            * Characters stand side by side, cut at the waist by the stage floor: a strip of
-           * height --floor at the bottom of every row (one row on wide screens, two on phones),
+           * height --floor at the bottom of every row (one row on wide screens, four and three centered on phones),
            * drawn as the grid's background so it runs continuously behind names and controls.
            * Rows have no gap so each background tile matches its row exactly. The grid keeps
            * room for each floor and figure; on short viewports the stage scrolls above the palette.
            */}
           <div
-            className="grid min-h-[calc(2*var(--floor)+6rem)] w-full flex-1 grid-cols-3 grid-rows-2 gap-x-1 gap-y-0 bg-size-[100%_50%] [--floor:5.75rem] sm:min-h-[calc(var(--floor)+4rem)] sm:grid-cols-6 sm:grid-rows-1 sm:gap-x-2 sm:bg-size-[100%_100%] lg:[--floor:6.75rem]"
+            className="grid min-h-[calc(2*var(--floor)+6rem)] w-full flex-1 grid-cols-8 grid-rows-2 gap-x-1 gap-y-0 bg-size-[100%_50%] [--floor:5.75rem] sm:min-h-[calc(var(--floor)+4rem)] sm:grid-cols-7 sm:grid-rows-1 sm:gap-x-2 sm:bg-size-[100%_100%] lg:[--floor:6.75rem]"
             style={{
               backgroundImage: [
                 'linear-gradient(to bottom, transparent calc(100% - var(--floor)), var(--stage-outline) calc(100% - var(--floor)), var(--stage-outline) calc(100% - var(--floor) + 3px), transparent calc(100% - var(--floor) + 3px))',

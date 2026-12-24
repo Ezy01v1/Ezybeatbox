@@ -26,7 +26,8 @@
       "hihat": "#d6f75a",
       "bass": "#4a7dff",
       "voice": "#c79bff",
-      "fx": "#ff9f1c"
+      "fx": "#ff9f1c",
+      "melody": "#5ce1ff"
     }
   },
   "bases": [
@@ -50,7 +51,8 @@
         "hihat": "dnb-hihat-2",
         "bass": "dnb-bass-1",
         "voice": "dnb-voice-2",
-        "fx": "dnb-fx-2"
+        "fx": "dnb-fx-2",
+        "melody": "dnb-melody-1"
       }
     },
     {
@@ -377,7 +379,7 @@
         },
         {
           "id": "dnb-voice-2",
-          "label": "MC",
+          "label": "Chops",
           "file": "voice/dnb-voice-2.ogg",
           "fallback": "voice/dnb-voice-2.m4a"
         },
@@ -389,25 +391,25 @@
         },
         {
           "id": "dnb-voice-4",
-          "label": "Stab",
+          "label": "Diva",
           "file": "voice/dnb-voice-4.ogg",
           "fallback": "voice/dnb-voice-4.m4a"
         },
         {
           "id": "dnb-voice-5",
-          "label": "Talkbox",
+          "label": "Frase soul",
           "file": "voice/dnb-voice-5.ogg",
           "fallback": "voice/dnb-voice-5.m4a"
         },
         {
           "id": "dnb-voice-6",
-          "label": "MC swing",
+          "label": "Chops swing",
           "file": "voice/dnb-voice-6.ogg",
           "fallback": "voice/dnb-voice-6.m4a"
         },
         {
           "id": "dnb-voice-7",
-          "label": "MC ½",
+          "label": "Chops ½",
           "file": "voice/dnb-voice-7.ogg",
           "fallback": "voice/dnb-voice-7.m4a"
         },
@@ -425,13 +427,13 @@
         },
         {
           "id": "dnb-voice-10",
-          "label": "MC con corte",
+          "label": "Chops con corte",
           "file": "voice/dnb-voice-10.ogg",
           "fallback": "voice/dnb-voice-10.m4a"
         },
         {
           "id": "dnb-voice-11",
-          "label": "MC ×2",
+          "label": "Chops ×2",
           "file": "voice/dnb-voice-11.ogg",
           "fallback": "voice/dnb-voice-11.m4a"
         }
@@ -508,6 +510,80 @@
           "label": "Rewind ×2",
           "file": "fx/dnb-fx-11.ogg",
           "fallback": "fx/dnb-fx-11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "role": "melody",
+      "label": "Melodía",
+      "name": "Sky",
+      "sounds": [
+        {
+          "id": "dnb-melody-1",
+          "label": "Rhodes",
+          "file": "melody/dnb-melody-1.ogg",
+          "fallback": "melody/dnb-melody-1.m4a"
+        },
+        {
+          "id": "dnb-melody-2",
+          "label": "Piano",
+          "file": "melody/dnb-melody-2.ogg",
+          "fallback": "melody/dnb-melody-2.m4a"
+        },
+        {
+          "id": "dnb-melody-3",
+          "label": "Arpa",
+          "file": "melody/dnb-melody-3.ogg",
+          "fallback": "melody/dnb-melody-3.m4a"
+        },
+        {
+          "id": "dnb-melody-4",
+          "label": "Vibráfono",
+          "file": "melody/dnb-melody-4.ogg",
+          "fallback": "melody/dnb-melody-4.m4a"
+        },
+        {
+          "id": "dnb-melody-5",
+          "label": "Saxo",
+          "file": "melody/dnb-melody-5.ogg",
+          "fallback": "melody/dnb-melody-5.m4a"
+        },
+        {
+          "id": "dnb-melody-6",
+          "label": "Rhodes swing",
+          "file": "melody/dnb-melody-6.ogg",
+          "fallback": "melody/dnb-melody-6.m4a"
+        },
+        {
+          "id": "dnb-melody-7",
+          "label": "Piano ½",
+          "file": "melody/dnb-melody-7.ogg",
+          "fallback": "melody/dnb-melody-7.m4a"
+        },
+        {
+          "id": "dnb-melody-8",
+          "label": "Rhodes + remate",
+          "file": "melody/dnb-melody-8.ogg",
+          "fallback": "melody/dnb-melody-8.m4a"
+        },
+        {
+          "id": "dnb-melody-9",
+          "label": "Arpa + remate",
+          "file": "melody/dnb-melody-9.ogg",
+          "fallback": "melody/dnb-melody-9.m4a"
+        },
+        {
+          "id": "dnb-melody-10",
+          "label": "Rhodes con corte",
+          "file": "melody/dnb-melody-10.ogg",
+          "fallback": "melody/dnb-melody-10.m4a"
+        },
+        {
+          "id": "dnb-melody-11",
+          "label": "Piano ×2",
+          "file": "melody/dnb-melody-11.ogg",
+          "fallback": "melody/dnb-melody-11.m4a"
         }
       ]
     }

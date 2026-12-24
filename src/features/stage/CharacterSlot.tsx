@@ -100,7 +100,7 @@ export function CharacterSlot({
           ? t('character.labelWithSound', { name, sound: localize(sound.label), status })
           : t('character.label', { name, status })
       }
-      className={`flex min-h-0 flex-col items-center transition-opacity motion-reduce:transition-none ${
+      className={`col-span-2 flex min-h-0 min-w-0 flex-col items-center transition-opacity nth-5:col-start-2 motion-reduce:transition-none sm:col-span-1 sm:nth-5:col-start-auto ${
         dimmed ? 'opacity-40' : ''
       }`}
     >

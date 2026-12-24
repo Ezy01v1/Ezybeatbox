@@ -62,7 +62,7 @@ describe('StreetwearCharacter', () => {
     ).toBeNull()
   })
 
-  it.each(['snare', 'hihat', 'bass', 'voice', 'fx'] as const)(
+  it.each(['snare', 'hihat', 'bass', 'voice', 'fx', 'melody'] as const)(
     'uses the refined %s outfit only in Boom Bap',
     (role) => {
       const outfit = `[data-boom-bap-outfit="${role}"]`

@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
 /** Number of characters on stage. Fixed product decision; packs must provide exactly this many. */
-export const CHARACTER_COUNT = 6
+export const CHARACTER_COUNT = 7
 
-export const CHARACTER_ROLES = ['kick', 'snare', 'hihat', 'bass', 'voice', 'fx'] as const
+export const CHARACTER_ROLES = ['kick', 'snare', 'hihat', 'bass', 'voice', 'fx', 'melody'] as const
 
 /** Audio extensions a pack may reference. */
 export const AUDIO_EXTENSIONS = ['ogg', 'm4a', 'mp3', 'wav', 'webm'] as const

@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Construir el juego de "6 personajes con loops cuantizados al compás" con un núcleo que permita agregar después _loop station_, reconocimiento de beatbox, backend, modo colaborativo y móvil **sin reescribir el núcleo**.
+Construir el juego de "7 personajes con loops cuantizados al compás" con un núcleo que permita agregar después _loop station_, reconocimiento de beatbox, backend, modo colaborativo y móvil **sin reescribir el núcleo**.
 
 ## Capas y regla de dependencias
 
@@ -41,7 +41,7 @@ Las dependencias solo apuntan "hacia abajo":
 ```
 Player × 5 ─┐
             ├─► Channel (vol/mute/solo) ─┬─► master Volume ─► Limiter (−1 dB) ─┬─► salida
-            │   × 6 personajes           └─► Meter (nivel 0–1)                  └─► Meter master
+            │   × 7 personajes           └─► Meter (nivel 0–1)                  └─► Meter master
 ```
 
 - **Archivos:** `core/audio/AudioEngine.ts` administra el motor. `toneRuntime.ts` agrupa las importaciones de Tone.js en un módulo separado. `timing.ts` y `transitions.ts` contienen lógica pura con pruebas, y `config.ts` contiene las constantes de audio.
@@ -55,7 +55,7 @@ Player × 5 ─┐
 
 ## Packs (Fase 1)
 
-- `core/packs/schema.ts`: esquema Zod del manifest (6 personajes, ids kebab-case únicos, rutas relativas seguras, textos localizables).
+- `core/packs/schema.ts`: esquema Zod del manifest (7 personajes, ids kebab-case únicos, rutas relativas seguras, textos localizables).
 - `core/packs/loader.ts`: `fetchManifest`, `parseManifest`, `pickSoundFile` (principal o respaldo según `canPlayType`) y `resolveText`.
 - Formato y reglas de los samples: [`SAMPLES.md`](SAMPLES.md).
 - Generador de placeholders: `scripts/generate-placeholders.ts` + `scripts/placeholders/`. Importa `timing.ts` y el esquema desde `src/core`, así la duración de los loops y la validación tienen una sola fuente de verdad.
@@ -67,7 +67,7 @@ main.tsx ─ new AudioEngine() ─ createAppStore(engine) ─ <AppStoreProvider>
                                                                   ├─ StartScreen  (start / loading / error)
                                                                   └─ StageScreen  (ready)
                                                                        ├─ TransportBar (play, compás, volumen)
-                                                                       ├─ CharacterSlot × 6 → ActiveCharacterRenderer
+                                                                       ├─ CharacterSlot × 7 → ActiveCharacterRenderer
                                                                        ├─ Palette → SoundIcon × 30
                                                                        ├─ DragLayer (fantasma)
                                                                        └─ ResumeOverlay
@@ -90,7 +90,7 @@ main.tsx ─ new AudioEngine() ─ createAppStore(engine) ─ <AppStoreProvider>
 AudioEngine ── getMeter(id) ──► compensateLatency ──► LevelReader ─┐
             ── getBeatClock() ─────────────────────► BeatClock ───┤
                                                                    ▼
-animationLoop (un solo rAF) ──► SvgCharacter × 6: followLevel → computePose → setAttribute(...)
+animationLoop (un solo rAF) ──► SvgCharacter × 7: followLevel → computePose → setAttribute(...)
                             └─► StageBackdrop (canvas): nivel master → brillo; ringsAt(beat) → anillos
 ```
 
@@ -155,7 +155,7 @@ animationLoop (un solo rAF) ──► SvgCharacter × 6: followLevel → compute
 ### Personajes streetwear de Boom Bap (Rive, 2026-11-05; SVG desde 2026-11-06)
 
 - **Hoy la app los dibuja en SVG** (`StreetwearCharacter`), no con Rive: el plan gratuito de Rive agrega a cada `.riv` una pantalla de presentación con su logo, que empieza a correr cuando el canvas se ve (taparla un rato no sirve). El SVG usa el mismo arte (`art.ts`) y los mismos valores de movimiento y parpadeo (`BLINK`). El pipeline de Rive de abajo se mantiene para las vistas previas y por si se vuelve a Rive con un plan pago.
-- **El arte se genera, no se dibuja a mano en RML:** `src/visuals/streetwear/art.ts` describe los 6 personajes como SVG (conceptos aprobados en `docs/design/characters-v1/`). `scripts/rive/svgToRml.ts` (con pruebas) traduce ese SVG a `PointsPath` y vértices de Rive. `scripts/rive/build-streetwear.ts` arma `assets/rive/<rol>/scene.rml` con el rig.
+- **El arte se genera, no se dibuja a mano en RML:** `src/visuals/streetwear/art.ts` describe los 7 personajes como SVG (conceptos aprobados en `docs/design/characters-v1/`). `scripts/rive/svgToRml.ts` (con pruebas) traduce ese SVG a `PointsPath` y vértices de Rive. `scripts/rive/build-streetwear.ts` arma `assets/rive/<rol>/scene.rml` con el rig.
 - **Comandos:**
   - `npm run rive:streetwear -- --verify`: regenera las escenas y las compila.
   - `npm run rive:streetwear -- --publish`: escribe `public/packs/boom-bap-01/<rol>.riv` (hoy la app no los usa). Necesita el CLI de Rive con sesión iniciada (`rive login`, una vez por PC).

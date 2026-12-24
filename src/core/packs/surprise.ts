@@ -9,7 +9,7 @@ export const MAIN_SOUNDS_PER_SECTION = 5
 export const MAX_SURPRISE_VARIATIONS = 2
 /** Chance that a character plays a variation instead of a main groove (until the cap). */
 const VARIATION_CHANCE = 0.3
-/** The rhythm section always plays; voice and fx join with these odds. */
+/** The rhythm section always plays; voice, fx and melody join with these odds. */
 const PLAY_CHANCE: Record<CharacterRole, number> = {
   kick: 1,
   snare: 1,
@@ -17,6 +17,7 @@ const PLAY_CHANCE: Record<CharacterRole, number> = {
   bass: 1,
   voice: 0.6,
   fx: 0.5,
+  melody: 0.6,
 }
 /** Re-rolls to avoid handing back the beat that is already playing. */
 const MAX_ATTEMPTS = 8

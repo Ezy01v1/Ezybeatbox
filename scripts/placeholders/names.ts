@@ -24,6 +24,12 @@ function seededRandom(seed: number): () => number {
   }
 }
 
+/**
+ * The seventh character joined later: its names are apart so the first six keep theirs.
+ * One per pack, in catalog order.
+ */
+export const MELODY_NAMES = ['Lío', 'Nilo', 'Bri', 'Dani', 'Sky', 'Ámbar'] as const
+
 /** The pool, shuffled once (Fisher–Yates) with the fixed seed. */
 const SHUFFLED: readonly string[] = (() => {
   const names: string[] = [...NAME_POOL]
