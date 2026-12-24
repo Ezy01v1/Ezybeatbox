@@ -3,7 +3,7 @@
 > **Fuente de verdad de lo que falta.** Vive en el repo para que esté igual en cualquier PC o cuenta.
 > Al terminar algo: márcalo `[x]`, muévelo a "Hecho recientemente" con la fecha y haz commit junto con el cambio.
 >
-> Última actualización: **2026-11-08**. El código de los seis géneros y la PWA está en `main`. Quedan la revisión de sonido, la publicación de la app y las pruebas en dispositivos reales.
+> Última actualización: **2026-12-23**. El código de los seis géneros y la PWA está en `main`. Quedan la revisión de sonido, la publicación de la app y las pruebas en dispositivos reales.
 
 ## Estado en una línea
 
@@ -103,7 +103,8 @@ Detalle completo en `docs/QA.md`. Lo más importante:
 - [x] **Cargar Tone.js después del primer gesto** (2026-11-08). El JavaScript inicial pasó de unos 209 a 150 KB comprimidos con gzip.
 - [ ] **Comodidad de los botones M/S/✕ en un celular real.** La altura se mantiene en 32 px en móvil, 36 px en `sm` y 44 px desde `lg`. El ancho se ajusta si la columna es estrecha.
 - [ ] **Volver a TypeScript 7** cuando `typescript-eslint` lo soporte (hoy está fijado en 6.0 por eso).
-- [ ] **Alertas moderadas de `npm audit`:** solo en herramientas de desarrollo (ESLint/minimatch, workbox-build). Revisar cuando salgan versiones arregladas, sin forzar un downgrade.
+- [ ] **Alertas moderadas de `npm audit`:** quedan 4, solo en herramientas de desarrollo (`vite-plugin-pwa` → `workbox-build` → `glob`/`minimatch`). Revisar cuando salgan versiones arregladas, sin forzar un downgrade.
+- [ ] **Límite de tiempo en `placeholders.test.ts`:** con el equipo cargado, `voice-11` de Boom Bap superó los 5 s; sin carga tarda 2,3 s. Valorar un límite mayor para las pruebas que renderizan loops.
 - [ ] **Safari no informa `outputLatency`:** ahí los visuales no compensan la latencia de Bluetooth.
 - [ ] **El audio exportado dura ~47 ms menos** de lo esperado, porque MediaRecorder tarda en arrancar. Se decidió mantener `Tone.Recorder` (2026-11-04) en lugar del render offline a WAV.
 - [x] **Inglés para la interfaz** (2026-11-08). El selector de Inicio recuerda el idioma.
@@ -122,6 +123,8 @@ Orden sugerido en `docs/EXTENSIONS.md`:
 ---
 
 ## Hecho recientemente
+
+- **2026-12-23.** `npm audit fix`: de 16 alertas a 4 moderadas, sin críticas ni altas (Vite 8.4.5). Solo cambió `package-lock.json`. Pasaron el lint y el build. En la suite completa pasaron 706 de 707 pruebas; `voice-11` falló por tiempo y pasó al repetir su grupo sin carga.
 
 - **2026-11-08.** Se verificó la PWA con un perfil limpio de Chromium. El aviso de disponibilidad sin conexión apareció y se cerró solo. Con el servidor apagado se cargaron las seis portadas, se decodificaron los 396 archivos de audio `.ogg` desde la caché y se reprodujo una base por género. Ver `docs/QA.md`.
 
